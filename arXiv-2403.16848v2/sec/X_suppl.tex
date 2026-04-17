@@ -1,0 +1,422 @@
+\appendix
+
+\section{Overview}
+\label{sec:supp-overview}
+
+In the supplementary material, we primarily:
+
+\begin{enumerate}
+    \item State more experimental details, in~\cref{sec:supp-exp-details}.
+    \item Discuss concerns regarding the introduction of static images for joint training, in~\cref{sec:supp-rethinking}.
+    \item Provide additional experimental and visualization results, in~\cref{sec:supp-more-results}.
+\end{enumerate}
+
+
+
+\section{Experimental Details}
+\label{sec:supp-exp-details}
+
+Due to space constraints in the main text, we could not provide a comprehensive account of all experimental details. 
+In this section, we will describe the specific details related to the training (\cref{sec:supp-training}), inference (\cref{sec:supp-inference}), and ablation experiments (\cref{sec:supp-ablation}). 
+
+
+
+
+\subsection{Training}
+\label{sec:supp-training}
+
+
+
+\noindent \textbf{Settings.}
+In each training iteration, we need to sample $T+1$ frames, as mentioned in \cref{sec:implementation-details}.
+Similar to previous works~\cite{MOTR, MeMOTR, CO-MOT} that employ multi-frame training, we adopt random sampling intervals to enhance the diversity of training data.
+However, continuously increasing the sampling interval may make training samples excessively challenging. 
+This could cause a discrepancy between training data and the inference video sequences, ultimately adversely affecting the model's performance. 
+In our experiments, we set the random sampling interval to range from $1$ to $4$ by default. 
+
+For the final training strategies, we have chosen the following approaches: 
+On DanceTrack~\cite{DanceTrack}, we train MOTIP for $10$ epochs on the train set and drop the learning rate by a factor of $10$ at the $5$-th and $9$-th epoch. 
+On SportsMOT~\cite{SportsMOT}, we train our model for $13$ epochs on the train set and drop the learning rate by a factor of $10$ at the $8$-th and $12$-th epoch. 
+On BFT~\cite{NetTrack}, we train the model for $22$ epochs while drop the learning rate at the $16$-th and $20$-th epoch. 
+To expedite the convergence, we use COCO~\cite{COCO} pre-trained weights and perform detection pre-training on the corresponding datasets. This serves as the initialization for the DETR part of MOTIP. 
+Our typical hardware setup involves 8 NVIDIA RTX 4090 GPUs, with the batch size of each GPU set to $1$. 
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/parallelized-training.pdf}
+    \caption{
+    Illustration of the parallelized training of MOTIP, using a five-frame demo. 
+    Since the detection process for each frame is independent, all DETRs in a sequence can perform forward simultaneously, which is GPU-friendly.
+    In our implementation, we divide all DETRs into two forward passes (as shown in numbers $1$ and $2$) since we only backpropagate gradients for a subset of them, as described in \cref{sec:implementation-details} 
+    }
+\label{fig:supp-parallelized-training}
+\end{figure}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/assignment-pseudocode.pdf}
+    \caption{Python-like pseudocode for the core of our ID assignment process.}
+\label{fig:supp-assignment}
+\end{figure}
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/inconsistent-annotations.pdf}
+    \caption{
+    \textbf{Visualizing the different annotation standards between SportsMOT~\cite{SportsMOT} and CrowdHuman~\cite{CrowdHuman}.}
+    (a) In SportsMOT, only athletes are annotated, excluding referees and spectators, or any other people. 
+    (b) Since CrowdHuman aims to detect all humans, it additionally includes annotations for crowds outside the sports venues, as shown by the area covered in the \colorbox{red!20}{red mask}.
+    }
+\label{fig:supp-inconsistent-annotations}
+\end{figure*}
+
+
+\noindent \textbf{Parallelization.}
+Recent tracking-by-query methods~\cite{MOTR, MeMOTR, CO-MOT}, which also use DETRs as their frameworks, process multi-frame video sequences in a manner similar to RNNs during training.
+For instance, when processing a five-frame video clip, the model needs to perform five sequential forward passes of the DETR component, one frame at a time. 
+Since the DETR architecture accounts for the majority of computational cost, this processing approach fails to leverage the parallel processing capabilities of the GPU.
+In contrast, our MOTIP decouples detection and association components, allowing it to detect targets in all frames at once during training, as illustrated in~\cref{fig:supp-parallelized-training}.
+Meanwhile, since our ID Decoder is a transformer decoder structure, it can also achieve parallelism by leveraging the attention masks~\cite{Attention}.
+Therefore, our method can attain high parallelism on the GPU during training, improving GPU utilization and enabling efficient training.
+
+
+\subsection{Inference}
+\label{sec:supp-inference}
+
+As discussed in \cref{sec:inference}, during inference, we utilize a straightforward ID assignment strategy. 
+We apply an approach similar to classification tasks, selecting the prediction with the highest confidence score for each object as the final accepted result. 
+This simplifies our inference process, eliminating the need for more intricate allocation strategies.
+Although this approach seems feasible, most tracking evaluation approaches~\cite{MOTA, IDF1, HOTA} cannot handle duplicate IDs within the same frame. 
+Therefore, we need to introduce an additional rule to handle this situation: when duplicate IDs appear in the final results, we select the one with the highest confidence and label the others as newborn objects. 
+This simple patch completely avoids the occurrence of duplicate ID labels within the same frame.
+The pseudocode for the aforementioned assignment process is provided in~\cref{fig:supp-assignment}.
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/inconsistent-scenarios.pdf}
+    \caption{\textbf{Illustrate the inconsistent scenario characteristics from different datasets.} (a) humans in high-density scenarios from CrowdHuman~\cite{CrowdHuman}. (b) DanceTrack~\cite{DanceTrack} aims to track indoor dancers. (c) SportsMOT~\cite{SportsMOT} is chiefly concerned with the tracking of sports events. }
+\label{fig:supp-inconsistent-scenarios}
+\end{figure*}
+
+
+\begin{figure*}[tb]
+  \centering
+  \begin{subfigure}{1.0\linewidth}
+    \includegraphics[width=1.0\linewidth]{figs/dancetrack-sequence.pdf}
+    \caption{A real-world video sequence, which is directly sampled from DanceTrack~\cite{DanceTrack}.}
+    \label{fig:supp-dancetrack-sequence}
+  \end{subfigure}
+  \\
+  \begin{subfigure}{1.0\linewidth}
+    \includegraphics[width=1.0\linewidth]{figs/crowdhuman-sequence.pdf}
+    \caption{A simulated video sequence is generated by sampling regions through a random shift technique~\cite{MOTR} from a static image (in CrowdHuman~\cite{CrowdHuman}).}
+    \label{fig:supp-crowdhuman-sequence}
+  \end{subfigure}
+  \caption{
+  Illustrating two distinct approaches of video sequence acquisition: \textit{real-world vs. simulated} sequences. 
+  The latter is tantamount to transform the objects by mere translational and scaling transformations, which intuitively seems overly simplistic for a tracking model. 
+  }
+  \label{fig:supp-sequence}
+\end{figure*}
+
+
+\subsection{Ablation Studies}
+\label{sec:supp-ablation}
+
+\noindent \textbf{Default Settings. }
+As stated in \cref{sec:ablation}, we train the models on the train set of DanceTrack~\cite{DanceTrack} and subsequently evaluate on its official validation set to conduct our ablation experiments. 
+Unless otherwise stated, all experiments are implemented without using trajectory augmentation techniques to ensure a fair comparison, \ie, $\lambda_\text{occ} = \lambda_\text{sw} = 0.0$.
+To reduce the computational cost, we shortened the sampling length of the video sequence to $T = 19$. 
+As for the inference, we leverage $\lambda_{\textit{det}}=\lambda_{\textit{new}}=0.5$, while $\lambda_{\textit{id}}=0.1$ for simplicity.
+Other unspecified details are consistent with the default setups, as referenced in \cref{sec:implementation-details}, ~\cref{sec:supp-training} and~\cref{sec:supp-inference}. 
+
+
+\vspace{2pt}
+\noindent \textbf{\textit{Re-ID} Pipeline.}
+As shown in Tab.~5, we construct a \textit{re-id} pipeline to compare with our in-context ID prediction approach. 
+During the training process, we refer to FairMOT~\cite{FairMOT}, a well-known joint detection and embedding method. 
+Interestingly, it also utilized the cross-entropy function for supervision. This similarity undoubtedly provides a suitable competitor for our method. 
+In practice, we treat each trajectory as a class and assign it a unique ID label that remained consistent throughout the entire training process. 
+After obtaining the output embeddings from the model, we employ a linear projection as the classification head and use the corresponding ID labels to supervise the classification results of the targets. 
+Although both approaches use classification supervision, our procedures for defining ID labels differ significantly, as discussed in \cref{sec:in-context-ID-prediction}.
+During inference, the \textit{re-id} pipeline applies cosine similarity to calculate the cost matrix for ID assignment, which is a widely adopted strategy in ReID-based methods~\cite{FairMOT, Hybrid-SORT, Deep-OC-SORT}.
+
+\vspace{2pt}
+\noindent \textbf{\textit{Contra} Pipeline.}
+Inspired by contrastive learning methods like CLIP~\cite{CLIP}, recent work~\cite{ConstrastiveDETR-MOT} has employed contrastive learning to supervise the object embeddings of different trajectories, aiming to learn distinguishable features. 
+Therefore, we employ the infoNCE loss~\cite{CLIP, ConstrastiveDETR-MOT} to supervise the model as a comparative method, which is denoted as \textit{contra} pipeline in Tab.~5. 
+In experiments, we also tune some hyperparameters to improve the performance (about $3.0$ HOTA) for a thorough comparison.
+During inference, we also use the cosine similarity matrix.
+In the above two comparative pipelines, we observe that the tracking performance is similar when the similarity threshold is below $0.5$.
+Therefore, we retain the similarity threshold at $0.1$ in our ablation experiments for simplicity.
+
+
+\vspace{2pt}
+\noindent \textbf{One-Stage and Two-Stage Training}
+In Tab.~5, we establish two different training strategies: \textit{one-stage} and \textit{two-stage}. 
+The former uses a combined loss function to supervise the entire network, like Eq.~(3).
+In contrast, two-stage training divides the model into two sequentially trained parts.
+First, the DETR component is trained using detection supervision. Then, the trained weights are frozen, and the object association part is trained separately.
+This two-stage training ensures the consistency of the object embeddings produced by DETR, thereby providing a fair testbed for the three different pipelines.
+
+
+\section{Rethinking Joint Training with Images}
+\label{sec:supp-rethinking}
+
+Some recent work~\cite{MOTRv2, CO-MOT, MOTRv3, SportsMOT} has opted to use additional image detection datasets, such as CrowdHuman~\cite{CrowdHuman}, for joint training. 
+For methods~\cite{MOTRv2, CO-MOT, MOTRv3} requiring multi-frame training, they commonly use random shifting to simulate short video clips from single images to meet the training requirements. 
+While this kind of joint training can indeed improve tracking performance, we argue it hinders the sustained advancement of MOT methods, particularly for end-to-end models that focus on temporal information. 
+The main impacts are concentrated in three areas: inconsistent scene characteristics (\cref{sec:supp-inconsistent-scenarios}), inconsistent annotation standards (\cref{sec:supp-inconsistent-annotations}), and overly simplistic video simulations (\cref{sec:supp-simplistic-simulations}). 
+
+
+\subsection{Inconsistent Scenario Characteristics}
+\label{sec:supp-inconsistent-scenarios}
+
+
+As discussed in Sec. 3.1 of CrowdHuman~\cite{CrowdHuman}, this dataset aims to be diverse for real-world scenarios.
+To this end, various different keywords were used to collect data from Google Image search.
+In contrast, existing MOT benchmarks~\cite{DanceTrack, SportsMOT, MOT16} predominantly focus on specific scenarios.
+For instance, SportsMOT~\cite{SportsMOT} primarily collects high-quality videos from professional sports events, while DanceTrack~\cite{DanceTrack} crawls network videos, including mostly group dancing.
+Consequently, in CrowdHuman, some scenes may never appear in specific MOT datasets. 
+As illustrated in~\cref{fig:supp-inconsistent-scenarios}, some crowded scenes of CrowdHuman are virtually absent in both DanceTrack and SportsMOT.
+Additionally, the CrowdHuman dataset also encompasses some scenes under atypical low-light conditions and wide-angle lens perspectives, which significantly deviate from the distribution of the target datasets, like DanceTrack and SportsMOT. 
+
+Although the inconsistencies across these scenarios did not adversely impact the performance on target benchmarks yet, there are still some concerns based on common consensus in deep learning training. 
+Using out-of-domain data is inherently a double-edged sword.
+While it can boost performance, it may also cause the model astray from its intended application scenarios.
+This typically calls for a careful adjustment of the training data ratio during training to maintain this delicate balance.
+We argue this would lead researchers to spend an excessive amount of unnecessary effort on tuning the hyperparameters required for training. 
+While additional detection datasets are still necessary for some traditional, smaller datasets (like MOT15~\cite{MOT15}, MOT17~\cite{MOT16}), many recently proposed benchmarks already contain sufficient training data to fully unlock the potential of most models. Introducing extra image data, in this case, would be redundant. 
+
+
+\subsection{Inconsistent Annotation Standards}
+\label{sec:supp-inconsistent-annotations}
+
+
+Across different datasets, even if the category labels seem the same, the focal points may vary.
+A notable example is the distinction between the CrowdHuman~\cite{CrowdHuman} and SportsMOT~\cite{SportsMOT} datasets.
+CrowdHuman aims to detect every visible person in the images, whereas SportsMOT focuses solely on the athletes in the videos. 
+This results in differences in the annotation protocols between these two datasets. 
+As illustrated in~\cref{fig:supp-inconsistent-annotations}, compared to SportsMOT, CrowdHuman includes additional annotations for spectators and referees in sports scenes. 
+% When training a model on joint training datasets from these two sources, inconsistent annotation practices can lead to significant confusion for the model, hindering its understanding of which targets it should focus on.
+% When using these two datasets for joint training, the inconsistent annotations can confuse the model, making it unclear whether individuals other than the athletes should be predicted as positives. 
+Using these two datasets for joint training can confuse the model because of the different annotation standards. Specifically, it becomes unclear if people who are not athletes should be considered as positive detections, thereby impairing the final performance. 
+Some more sophisticated engineering designs have been used to address this issue. For example, MixSort~\cite{SportsMOT} employs different combinations of training data at multiple stages and finally performs fine-tuning exclusively on SportsMOT. 
+However, the optimal joint training strategy can vary for different models while dealing with this issue. 
+We argue that customizing multi-stage joint training strategies would divert researchers' efforts toward engineering tricks rather than general tracking solutions.
+Therefore, we believe that when the amount of training data is sufficient to validate the effectiveness of the method, there is no need to introduce additional training data. This helps avoid the complexity of adjusting training strategies.
+
+
+
+\subsection{Simplistic Video Simulations}
+\label{sec:supp-simplistic-simulations}
+
+
+
+Recent research~\cite{MOTR, MeMOTR, SambaMOTR} has demonstrated that multi-frame training is highly beneficial for developing a more robust tracking model.
+When incorporating detection datasets like CrowdHuman~\cite{CrowdHuman} for joint training, random shifting is employed to sample different regions of the same image to generate video clips. 
+For each target, this is equivalent to continuously applying a translation and scaling operation at a constant ratio, as shown in~\cref{fig:supp-crowdhuman-sequence}.
+The resulting sequence will have very small differences between frames, lacking features such as deformation, occlusion, and changes in relative position that are present in real-world sequences (as shown in~\cref{fig:supp-dancetrack-sequence}). 
+This phenomenon becomes more pronounced as the sampling length increases. Because the usable area of the static image remains constant, the shifting scale of each step must be reduced to ensure validity, making adjacent frames even more similar. 
+Recent work~\cite{MeMOTR, MOTR, SambaMOTR, QuoVadis} has increasingly focused on the application of temporal information in tracking and has benefited from long-term sequence training.
+However, the overly simplistic method of video simulation can contaminate the distribution of training data, thereby severely impairing model performance.
+This might impede researchers from delving deeper into the exploration of temporal information. 
+While more complex and diverse video simulation approaches can help alleviate this issue, this goes beyond the scope of general MOT methods. For more details, you can refer to some related studies~\cite{MASA, TrackDiffusion, OVTrack}.
+
+
+\subsection{Discussions}
+\label{sec:supp-rethinking-discussions}
+
+Our MOTIP is an end-to-end learnable approach, which encounters additional challenges during joint training, as discussed in~\cref{sec:supp-inconsistent-scenarios} and~\cref{sec:supp-inconsistent-annotations}. Additionally, we utilize long-sequence training to handle temporal information, which means that video data generated through image simulation does not sufficiently benefit our model, as discussed in~\cref{sec:supp-simplistic-simulations}.
+For example, during joint training of SportsMOT~\cite{SportsMOT} and CrowdHuman~\cite{CrowdHuman}, single-stage training can cause issues for the detector due to annotation inconsistencies. On the other hand, multi-stage training struggles to address the problem of model forgetting. 
+This challenge is not unique to our model.
+As the computer vision community evolves, more end-to-end and long-term modeling approaches will become available for multi-object tracking. 
+Complex joint training might shift the focus towards engineering implementations rather than the research of more generalized tracking methods.
+Therefore, we suggest that when the dataset is sufficiently large, it may be preferable to avoid introducing extra data for training. This approach allows for a more focused effort on addressing the various challenges in multiple object tracking.
+
+
+\section{More Results}
+\label{sec:supp-more-results}
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{3.5pt}{
+    \begin{tabular}{l|ccccc}
+      \toprule[2pt]
+      Methods & HOTA & DetA & AssA & MOTA & IDF1 \\
+      \midrule[1pt]
+      \textit{heuristic:} \\
+          CenterTrack~\cite{CenterTrack} & 52.2 & 53.8 & 51.0 & 67.8 & 64.7 \\
+          QDTrack~\cite{QDTrack} & 53.9 & 55.6 & 52.7 & 68.7 & 66.3 \\
+          GTR~\cite{GTR} & 59.1 & 61.6 & 57.0 & 75.3 & 71.5 \\
+          FairMOT~\cite{FairMOT} & 59.3 & 60.9 & 58.0 & 73.7 & 72.3 \\
+          DeepSORT~\cite{Deep-SORT} & 61.2 & 63.1 & 59.7 & 78.0 & 74.5 \\
+          SORT~\cite{SORT} & 63.0 & 64.2 & 62.2 & 80.1 & 78.2 \\
+          ByteTrack~\cite{ByteTrack} & 63.1 & 64.5 & 62.0 & 80.3 & 77.3 \\
+          % Quo Vadis~\cite{QuoVadis} & 63.1 & 64.6 & 62.1 & 80.3 & 77.7 \\
+          OC-SORT~\cite{OC-SORT} & 63.2 & 63.2 & 63.4 & 78.0 & 77.5 \\
+          C-BIoU~\cite{C-BIoU} & 64.1 & 64.8 & 63.7 & 81.1 & 79.7 \\
+          MotionTrack~\cite{MotionTrack} & 65.1 & 65.4 & 65.1 & 81.1 & 80.1 \\
+      \midrule[1pt]
+      \textit{end-to-end:} \\
+          TrackFormer~\cite{TrackFormer} & / & / & / & 74.1 & 68.0 \\
+          % TransTrack~\cite{TransTrack} & 54.1 & 61.6 & 47.9 & 74.5 & 63.9 \\
+          % TransCenter~\cite{TransCenter} & 54.5 & 60.1 & 49.7 & 73.2 & 62.2 \\
+          MeMOT~\cite{MeMOT} & 56.9 & / & 55.2 & 72.5 & 69.0 \\
+          MOTR~\cite{MOTR} & 57.2 & 58.9 & 55.8 & 71.9 & 68.4 \\
+          \textcolor{gray}{MOTRv2$^\dag$~\cite{MOTRv2}} & \textcolor{gray}{57.6} & \textcolor{gray}{58.1} & \textcolor{gray}{57.5} & \textcolor{gray}{70.1} & \textcolor{gray}{70.3} \\
+          \textcolor{gray}{MeMOTR~\cite{MeMOTR}} & \textcolor{gray}{58.8} & \textcolor{gray}{59.6} & \textcolor{gray}{58.4} & \textcolor{gray}{72.8} & \textcolor{gray}{71.5} \\
+          MOTIP~(ours) & \bf 59.3 & \bf 62.0 & \bf 57.0 & \bf 75.3 & \bf 71.3 \\
+          \textcolor{gray}{CO-MOT~\cite{CO-MOT}} & \textcolor{gray}{60.1} & \textcolor{gray}{59.5} & \textcolor{gray}{60.6} & \textcolor{gray}{72.6} & \textcolor{gray}{72.7} \\
+          \textcolor{gray}{MOTRv3~\cite{MOTRv3}} & \textcolor{gray}{60.2} & \textcolor{gray}{62.0} & \textcolor{gray}{56.9} & \textcolor{gray}{75.5} & \textcolor{gray}{71.2} \\
+      \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{
+  Performance comparison with state-of-the-art methods on MOT17~\cite{MOT16}. The best performance among the end-to-end methods is marked in \textbf{bold}. 
+  The results shown in \textcolor{gray}{gray font} indicate unfair comparisons due to network structure, as we detailed in~\cref{sec:supp-mot17}.
+  MOTRv2$^\dag$ refers to the results of MOTRv2~\cite{MOTRv2} after removing additional heuristic post-processing algorithms, as derived from~\cite{MOTRv3}. 
+  }
+  \label{tab:supp-mot17}
+\end{table}
+
+
+\subsection{MOT17}
+\label{sec:supp-mot17}
+
+
+Although MOT17~\cite{MOT16} is widely recognized as an important pedestrian tracking dataset, its limited amount of training data has been noted by many works~\cite{MeMOTR, SambaMOTR} to be inadequate for training modern models, especially end-to-end approaches. 
+Since it only contains $7$ video sequences for training, current methods~\cite{ByteTrack, MOTR} always incorporate extra detection datasets~\cite{CrowdHuman, MOT15} for joint training to ensure data diversity. 
+Nonetheless, some studies~\cite{MeMOTR} have shown that the lack of diversity makes models prone to overfitting on training data, resulting in insufficient generalization capabilities. 
+% We believe that such compromises and issues may lead research away from exploring fundamental tracking solutions, focusing instead too much on engineering details.
+Under the same settings, end-to-end methods face more severe problems compared to heuristic algorithms, because additional datasets are insufficient for models to learn optimal tracking strategies, as we discussed in~\cref{sec:supp-simplistic-simulations}.
+We argue these compromises and issues might divert research from fundamental tracking solutions, causing an overemphasis on engineering details.
+For this reason, we chose some more modern and diverse datasets in our main text, such as DanceTrack~\cite{DanceTrack}, SportsMOT~\cite{SportsMOT}, and BFT~\cite{NetTrack}, to ensure the model is well-trained. 
+
+Nevertheless, we still present the state-of-the-art comparison on MOT17~\cite{MOT16} in~\cref{tab:supp-mot17}.
+To handle crowded scenes, we modify several hyperparameters, such as setting the capacity of the ID dictionary ($K$) to $200$.
+Compared to MOTR~\cite{MOTR}, which also uses the standard Deformable DETR framework, our MOTIP shows a significant performance improvement ($59.3$ HOTA \textit{vs.} $57.2$ HOTA).
+It should be noted that some of the methods (in \textcolor{gray}{gray font}) in~\cref{tab:supp-mot17} are not a fair comparison with ours: MeMOTR~\cite{MeMOTR} uses DAB-Deformable DETR~\cite{DAB-DETR} as the framework, while CO-MOT~\cite{CO-MOT} customizes the reference points in Deformable DETR. MOTRv2$^\dag$ employs an additional YOLOX detector~\cite{YOLOX} as the proposal generator. MOTRv3 utilizes a more powerful backbone, ConvNeXT-Base~\cite{ConvNeXT}.
+Nevertheless, compared to these latest work, our method still demonstrates competitive performance.
+However, there is still a significant gap between our method and the state-of-the-art heuristic algorithms. 
+On the one hand, heuristic algorithms have been continuously customized and developed over the past decade for these linear motion scenarios. In contrast, end-to-end approaches lack this human-crafted prior knowledge and still require time to mature. 
+On the other hand, as previously discussed, overly homogeneous training data is detrimental to learnable methods.
+Therefore, we look forward to diverse and large-scale pedestrian tracking datasets to better explore and evaluate end-to-end general tracking methods. 
+
+
+
+\subsection{Inference Speed}
+\label{sec:supp-speed}
+
+
+\begin{table}[t]
+  \centering
+    \setlength{\tabcolsep}{6pt}{
+    \begin{tabular}{c|c|c}
+    \toprule[2pt]
+    Methods & FP32 & FP16 \\
+    \midrule[1pt]
+    MOTR~\cite{MOTR}   & 13.1 FPS   & / \\
+    MOTIP (ours)   & 12.7 FPS   &  22.8 FPS \\
+    \bottomrule[2pt]
+    \end{tabular}
+    }
+  \caption{
+  Comparison of inference speed.
+  The experiments are conducted on a single NVIDIA RTX A5000 GPU. Using FP16 precision, MOTIP can achieve near real-time performance.
+  }
+  \label{tab:supp-inference-speed}
+\end{table}
+
+Based on the analysis of our network structure, although we introduce an ID Decoder structure, its computational cost during inference is negligible compared to that required by Deformable DETR~\cite{DeformableDETR}. 
+In~\cref{tab:supp-inference-speed}, we compare our method with another query-based approach that also uses Deformabe DETR. The results show that MOTIP and MOTR~\cite{MOTR} have similar inference speeds, supporting our perspective. 
+Additionally, we are surprised to find that at FP16 precision, MOTIP can achieve nearly real-time inference speed, indicating its feasibility for practical applications.
+To address real-time considerations in the future, Deformable DETR could be replaced with some recent real-time DETR frameworks~\cite{RT-DETR, LW-DETR}.
+
+
+\subsection{Visualization of ID Decoder}
+\label{sec:supp-visualization-ID-decoder}
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figs/decoder-attn.pdf}
+    \caption{
+    \textbf{Visualization of the cross-attention scores in the ID Decoder.}
+    We show the response intensity between a target and its corresponding historical tracklets, with darker shades indicating stronger responses. 
+    Object $5$ is occluded from frame $638$ to $641$ and reappears in frame $642$. The other two objects, $1$ and $2$, remain visible during these $20$ frames. 
+    The targets marked with a \textcolor{red}{red cross} indicate that they are not visible in the current frame.
+    For a more comprehensive example, please refer to~\cref{fig:supp-decoder-attn-full}.
+    }
+\label{fig:supp-decoder-attn}
+\end{figure*}
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figs/decoder-attn-full.pdf}
+    \caption{
+    \textbf{A more comprehensive illustration of the example in~\cref{fig:supp-decoder-attn}.}
+    Unlike object $5$, targets $1$ and $2$ are clearly visible in all frames, and therefore, naturally select the closest results as reliable features. 
+    }
+\label{fig:supp-decoder-attn-full}
+\end{figure*}
+
+
+As discussed in \cref{sec:ablation}, we believe MOTIP is more flexible and intelligent in handling historical trajectory information compared to heuristic-based Re-ID methods. 
+In this section, we use some visualizations to elucidate this explanation. 
+In~\cref{fig:supp-decoder-attn}, we present a case where target $5$ is not visible from frames $638$ to $641$ and reappears in frame $642$. 
+When a target disappears, it is always accompanied by severe occlusion issues. 
+For example, as shown in~\cref{fig:supp-decoder-attn}, although the detector can correctly identify target $5$ in frame $636$, she is almost completely occluded by the dancer standing in front. 
+This severe occlusion can render the target features unreliable. 
+In traditional heuristic algorithms, this issue cannot be dynamically identified and addressed because the matching rules are manually fixed. 
+However, our MOTIP can make dynamically optimal choices in such situations based on its cross-attention structure. 
+As shown in~\cref{fig:supp-decoder-attn}, object $5$ selects the targets in frames $630$ and $631$ as more reliable features, avoiding the pitfalls of unreliable ones (like in frame $640$ and $641$).
+In contrast, targets $1$ and $2$, which are not occluded throughout, will select the features closest to the current frame as they are the most similar. 
+For a more detailed illustration, please refer to~\cref{fig:supp-decoder-attn-full}.
+We believe that compared to manually crafted rules based on experience, this flexible dynamic decision-making learned directly from data can help the model make accurate choices in challenging scenarios. 
+
+
+\subsection{Number of ID Decoder Layers}
+\label{sec:supp-decoder-layers}
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{4pt}{
+    \begin{tabular}{c|ccccc}
+    \toprule[2pt]
+    \textit{Dec Layers} & HOTA & DetA & AssA & MOTA & IDF1 \\ 
+    \midrule[1pt]
+     1 & 54.3 & 75.5 & 39.3 & 84.6 & 51.9 \\
+     3 & 57.6 & \bf 75.8 & 44.0 & \bf 85.8 & 58.3 \\
+     \rowcolor{gray!20} 6 & 59.5 & 75.3 & 47.2 & 85.6 & 61.1 \\
+     9 & \bf 60.5 & 75.3 & \bf 48.9 & 85.7 & \bf 62.4 \\
+     12 & 60.3 & 75.0 & 48.7 & 85.1 & 61.7 \\
+    \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Ablation experiments on the number of layers in the proposed ID Decoder. The \colorbox{gray!20}{gray} background is the choice for our final experiment.}
+  \label{tab:supp-decoder-layers}
+\end{table}
+
+
+As a key component, we investigate the impact of different numbers of layers in the ID Decoder on the final tracking performance in~\cref{tab:supp-decoder-layers}. 
+Overall, as the number of layers increases, the final tracking performance improves gradually (from $54.3$ to $60.5$ HOTA). 
+We believe this is because more decoding layers allow for elaborate modeling and further refinements of the ID allocations, enabling the model to handle more complicated situations.
+However, empirical evidence suggests an excessive number of network layers may lead to difficulties in model convergence, thereby increasing the training burden.
+At the same time, the improvements brought by increasing decoding layers exhibit diminishing marginal returns.
+Based on the above considerations, as mentioned in \cref{sec:implementation-details}, we select a $6$-layer structure as our default configuration.
+
+
+\subsection{Previous Results}
+\label{sec:supp-previous-results}
+
+This paper has an earlier version at \href{https://arxiv.org/abs/2403.16848v1}{arXiv:2403.16848v1}.
+Although the model structure remains unchanged, we updated the codebase and some hyperparameters, resulting in improved tracking performance in \cref{sec:sota} compared to the earlier version.
+We suggest that, for subsequent studies, comparing either of these two results based on their respective code frameworks is reasonable and acceptable.

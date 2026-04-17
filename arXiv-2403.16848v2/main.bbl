@@ -1,0 +1,548 @@
+\begin{thebibliography}{81}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aharon et~al.(2022)Aharon, Orfaig, and Bobrovsky]{BoT-SORT}
+Nir Aharon, Roy Orfaig, and Ben{-}Zion Bobrovsky.
+\newblock Bot-sort: Robust associations multi-pedestrian tracking.
+\newblock \emph{CoRR}, abs/2206.14651, 2022.
+
+\bibitem[Bernardin and Stiefelhagen(2008)]{MOTA}
+Keni Bernardin and Rainer Stiefelhagen.
+\newblock Evaluating multiple object tracking performance: The {CLEAR} {MOT}
+  metrics.
+\newblock \emph{{EURASIP} J. Image Video Process.}, 2008, 2008.
+
+\bibitem[Bewley et~al.(2016)Bewley, Ge, Ott, Ramos, and Upcroft]{SORT}
+Alex Bewley, ZongYuan Ge, Lionel Ott, Fabio~Tozeto Ramos, and Ben Upcroft.
+\newblock Simple online and realtime tracking.
+\newblock In \emph{{ICIP}}, pages 3464--3468. {IEEE}, 2016.
+
+\bibitem[Cai et~al.(2022)Cai, Xu, Li, Xiong, Xia, Tu, and Soatto]{MeMOT}
+Jiarui Cai, Mingze Xu, Wei Li, Yuanjun Xiong, Wei Xia, Zhuowen Tu, and Stefano
+  Soatto.
+\newblock Memot: Multi-object tracking with memory.
+\newblock In \emph{{CVPR}}, pages 8080--8090. {IEEE}, 2022.
+
+\bibitem[Cao et~al.(2022)Cao, Weng, Khirodkar, Pang, and Kitani]{OC-SORT}
+Jinkun Cao, Xinshuo Weng, Rawal Khirodkar, Jiangmiao Pang, and Kris Kitani.
+\newblock Observation-centric {SORT:} rethinking {SORT} for robust multi-object
+  tracking.
+\newblock \emph{CoRR}, abs/2203.14360, 2022.
+
+\bibitem[Carion et~al.(2020)Carion, Massa, Synnaeve, Usunier, Kirillov, and
+  Zagoruyko]{DETR}
+Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander
+  Kirillov, and Sergey Zagoruyko.
+\newblock End-to-end object detection with transformers.
+\newblock In \emph{{ECCV} {(1)}}, pages 213--229. Springer, 2020.
+
+\bibitem[Chen et~al.(2018)Chen, Ai, Zhuang, and
+  Shang]{DBLP:conf/icmcs/ChenAZS18}
+Long Chen, Haizhou Ai, Zijie Zhuang, and Chong Shang.
+\newblock Real-time multiple people tracking with deeply learned candidate
+  selection and person re-identification.
+\newblock In \emph{{ICME}}, pages 1--6. {IEEE} Computer Society, 2018.
+
+\bibitem[Chen et~al.(2024{\natexlab{a}})Chen, Su, Zhang, Wang, Chen, Shen, Han,
+  Chen, Xu, Li, Zhang, Yao, Ding, Zhang, and Wang]{LW-DETR}
+Qiang Chen, Xiangbo Su, Xinyu Zhang, Jian Wang, Jiahui Chen, Yunpeng Shen,
+  Chuchu Han, Ziliang Chen, Weixiang Xu, Fanrong Li, Shan Zhang, Kun Yao, Errui
+  Ding, Gang Zhang, and Jingdong Wang.
+\newblock {LW-DETR:} {A} transformer replacement to {YOLO} for real-time
+  detection.
+\newblock \emph{CoRR}, abs/2406.03459, 2024{\natexlab{a}}.
+
+\bibitem[Chen et~al.(2024{\natexlab{b}})Chen, Yu, Li, and Tao]{LongTailMOT}
+Sijia Chen, En Yu, Jinyang Li, and Wenbing Tao.
+\newblock Delving into the trajectory long-tail distribution for muti-object
+  tracking.
+\newblock In \emph{{CVPR}}, pages 19341--19351. {IEEE}, 2024{\natexlab{b}}.
+
+\bibitem[Choi and Savarese(2012)]{Unified-MOT-Action}
+Wongun Choi and Silvio Savarese.
+\newblock A unified framework for multi-target tracking and collective activity
+  recognition.
+\newblock In \emph{{ECCV} {(4)}}, pages 215--230. Springer, 2012.
+
+\bibitem[Cui et~al.(2023)Cui, Zeng, Zhao, Yang, Wu, and Wang]{SportsMOT}
+Yutao Cui, Chenkai Zeng, Xiaoyu Zhao, Yichun Yang, Gangshan Wu, and Limin Wang.
+\newblock {SportsMOT}: {A} large multi-object tracking dataset in multiple
+  sports scenes.
+\newblock In \emph{{ICCV}}, 2023.
+
+\bibitem[Dendorfer et~al.(2020)Dendorfer, Rezatofighi, Milan, Shi, Cremers,
+  Reid, Roth, Schindler, and Leal{-}Taix{\'{e}}]{MOT20}
+Patrick Dendorfer, Hamid Rezatofighi, Anton Milan, Javen Shi, Daniel Cremers,
+  Ian~D. Reid, Stefan Roth, Konrad Schindler, and Laura Leal{-}Taix{\'{e}}.
+\newblock {MOT20:} {A} benchmark for multi object tracking in crowded scenes.
+\newblock \emph{CoRR}, abs/2003.09003, 2020.
+
+\bibitem[Dendorfer et~al.(2022)Dendorfer, Yugay, Osep, and
+  Leal{-}Taix{\'{e}}]{QuoVadis}
+Patrick Dendorfer, Vladimir Yugay, Aljosa Osep, and Laura Leal{-}Taix{\'{e}}.
+\newblock Quo vadis: Is trajectory forecasting the key towards long-term
+  multi-object tracking?
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Du et~al.(2023)Du, Zhao, Song, Zhao, Su, Gong, and Meng]{StrongSORT}
+Yunhao Du, Zhicheng Zhao, Yang Song, Yanyun Zhao, Fei Su, Tao Gong, and
+  Hongying Meng.
+\newblock Strongsort: Make deepsort great again.
+\newblock \emph{{IEEE} Trans. Multim.}, 25:\penalty0 8725--8737, 2023.
+
+\bibitem[Fabbri et~al.(2021)Fabbri, Bras{\'{o}}, Maugeri, Cetintas, Gasparini,
+  Osep, Calderara, Leal{-}Taix{\'{e}}, and Cucchiara]{MOTSync}
+Matteo Fabbri, Guillem Bras{\'{o}}, Gianluca Maugeri, Orcun Cetintas, Riccardo
+  Gasparini, Aljosa Osep, Simone Calderara, Laura Leal{-}Taix{\'{e}}, and Rita
+  Cucchiara.
+\newblock Motsynth: How can synthetic data help pedestrian detection and
+  tracking?
+\newblock In \emph{{ICCV}}, pages 10829--10839. {IEEE}, 2021.
+
+\bibitem[Gao et~al.(2023)Gao, Wang, Yap, Garg, and Han]{OccTrack}
+Jianjun Gao, Yi Wang, Kim{-}Hui Yap, Kratika Garg, and Boon~Siew Han.
+\newblock Occlutrack: Rethinking awareness of occlusion for enhancing multiple
+  pedestrian tracking.
+\newblock \emph{CoRR}, abs/2309.10360, 2023.
+
+\bibitem[Gao and Wang(2023)]{MeMOTR}
+Ruopeng Gao and Limin Wang.
+\newblock {MeMOTR}: Long-term memory-augmented transformer for multi-object
+  tracking.
+\newblock In \emph{{ICCV}}, pages 9901--9910, 2023.
+
+\bibitem[Gao et~al.(2025)Gao, Wang, Liu, and Wang]{HATReID-MOT}
+Ruopeng Gao, Yuyao Wang, Chunxu Liu, and Limin Wang.
+\newblock History-aware transformation of reid features for multiple object
+  tracking.
+\newblock \emph{arXiv preprint arXiv:2503.12562}, 2025.
+
+\bibitem[Ge et~al.(2021)Ge, Liu, Wang, Li, and Sun]{YOLOX}
+Zheng Ge, Songtao Liu, Feng Wang, Zeming Li, and Jian Sun.
+\newblock {YOLOX:} exceeding {YOLO} series in 2021.
+\newblock \emph{CoRR}, abs/2107.08430, 2021.
+
+\bibitem[Hao et~al.(2024)Hao, Liu, Zhan, Jin, Liu, Song, Hwang, and
+  Wang]{DIVOTrack}
+Shengyu Hao, Peiyuan Liu, Yibing Zhan, Kaixun Jin, Zuozhu Liu, Mingli Song,
+  Jenq{-}Neng Hwang, and Gaoang Wang.
+\newblock Divotrack: {A} novel dataset and baseline method for cross-view
+  multi-object tracking in diverse open scenes.
+\newblock \emph{Int. J. Comput. Vis.}, 132\penalty0 (4):\penalty0 1075--1090,
+  2024.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{ResNet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{{CVPR}}, pages 770--778. {IEEE} Computer Society, 2016.
+
+\bibitem[Huang et~al.(2024{\natexlab{a}})Huang, Han, He, Zheng, and
+  Wei]{DeconfuseTrack}
+Cheng Huang, Shoudong Han, Mengyu He, Wenbo Zheng, and Yuhao Wei.
+\newblock Deconfusetrack: Dealing with confusion for multi-object tracking.
+\newblock In \emph{{CVPR}}, pages 19290--19299. {IEEE}, 2024{\natexlab{a}}.
+
+\bibitem[Huang et~al.(2024{\natexlab{b}})Huang, Yang, Chai, Jiang, and
+  Hwang]{MambaTrack+}
+Hsiang{-}Wei Huang, Cheng{-}Yen Yang, Wenhao Chai, Zhongyu Jiang, and
+  Jenq{-}Neng Hwang.
+\newblock Exploring learning-based motion models in multi-object tracking.
+\newblock \emph{CoRR}, abs/2403.10826, 2024{\natexlab{b}}.
+
+\bibitem[Huang et~al.(2024{\natexlab{c}})Huang, Yang, Sun, Kim, Kim, Lee,
+  Huang, and Hwang]{Deep-EIoU}
+Hsiang{-}Wei Huang, Cheng{-}Yen Yang, Jiacheng Sun, Pyong{-}Kun Kim, Kwang{-}Ju
+  Kim, Kyoungoh Lee, Chung{-}I Huang, and Jenq{-}Neng Hwang.
+\newblock Iterative scale-up expansioniou and deep features association for
+  multi-object tracking in sports.
+\newblock In \emph{{WACV} (Workshops)}, pages 163--172. {IEEE},
+  2024{\natexlab{c}}.
+
+\bibitem[Kesa et~al.(2022)Kesa, Styles, and
+  Sanchez]{Joint-MOT-Trajectory-Prediction}
+Oluwafunmilola Kesa, Olly Styles, and Victor Sanchez.
+\newblock Multiple object tracking and forecasting: Jointly predicting current
+  and future object locations.
+\newblock In \emph{{WACV} (Workshops)}, pages 560--569. {IEEE}, 2022.
+
+\bibitem[Korbar and Zisserman(2022)]{MQT}
+Bruno Korbar and Andrew Zisserman.
+\newblock End-to-end tracking with a multi-query transformer.
+\newblock \emph{CoRR}, abs/2210.14601, 2022.
+
+\bibitem[Leal{-}Taix{\'{e}} et~al.(2015)Leal{-}Taix{\'{e}}, Milan, Reid, Roth,
+  and Schindler]{MOT15}
+Laura Leal{-}Taix{\'{e}}, Anton Milan, Ian~D. Reid, Stefan Roth, and Konrad
+  Schindler.
+\newblock Motchallenge 2015: Towards a benchmark for multi-target tracking.
+\newblock \emph{CoRR}, abs/1504.01942, 2015.
+
+\bibitem[Li et~al.(2023{\natexlab{a}})Li, Liu, Chen, Hong, Zhuge, Yeung, Lu,
+  and Jia]{TrackDiffusion}
+Pengxiang Li, Zhili Liu, Kai Chen, Lanqing Hong, Yunzhi Zhuge, Dit{-}Yan Yeung,
+  Huchuan Lu, and Xu Jia.
+\newblock Trackdiffusion: Multi-object tracking data generation via diffusion
+  models.
+\newblock \emph{CoRR}, abs/2312.00651, 2023{\natexlab{a}}.
+
+\bibitem[Li et~al.(2023{\natexlab{b}})Li, Fischer, Ke, Ding, Danelljan, and
+  Yu]{OVTrack}
+Siyuan Li, Tobias Fischer, Lei Ke, Henghui Ding, Martin Danelljan, and Fisher
+  Yu.
+\newblock Ovtrack: Open-vocabulary multiple object tracking.
+\newblock In \emph{{CVPR}}, pages 5567--5577. {IEEE}, 2023{\natexlab{b}}.
+
+\bibitem[Li et~al.(2024)Li, Ke, Danelljan, Piccinelli, Seg{\`{u}}, Gool, and
+  Yu]{MASA}
+Siyuan Li, Lei Ke, Martin Danelljan, Luigi Piccinelli, Mattia Seg{\`{u}},
+  Luc~Van Gool, and Fisher Yu.
+\newblock Matching anything by segmenting anything.
+\newblock In \emph{{CVPR}}, pages 18963--18973. {IEEE}, 2024.
+
+\bibitem[Liang et~al.(2020)Liang, Zhang, Lu, Zhou, Li, Ye, and Zou]{CSTrack}
+Chao Liang, Zhipeng Zhang, Yi Lu, Xue Zhou, Bing Li, Xiyong Ye, and Jianxiao
+  Zou.
+\newblock Rethinking the competition between detection and reid in multi-object
+  tracking.
+\newblock \emph{CoRR}, abs/2010.12138, 2020.
+
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Hays, Perona, Ramanan,
+  Doll{\'{a}}r, and Zitnick]{COCO}
+Tsung{-}Yi Lin, Michael Maire, Serge~J. Belongie, James Hays, Pietro Perona,
+  Deva Ramanan, Piotr Doll{\'{a}}r, and C.~Lawrence Zitnick.
+\newblock Microsoft {COCO:} common objects in context.
+\newblock In \emph{{ECCV} {(5)}}, pages 740--755. Springer, 2014.
+
+\bibitem[Lin et~al.(2017)Lin, Goyal, Girshick, He, and
+  Doll{\'{a}}r]{Focal-Loss}
+Tsung{-}Yi Lin, Priya Goyal, Ross~B. Girshick, Kaiming He, and Piotr
+  Doll{\'{a}}r.
+\newblock Focal loss for dense object detection.
+\newblock In \emph{{ICCV}}, pages 2999--3007. {IEEE} Computer Society, 2017.
+
+\bibitem[Liu et~al.(2022{\natexlab{a}})Liu, Li, Zhang, Yang, Qi, Su, Zhu, and
+  Zhang]{DAB-DETR}
+Shilong Liu, Feng Li, Hao Zhang, Xiao Yang, Xianbiao Qi, Hang Su, Jun Zhu, and
+  Lei Zhang.
+\newblock {DAB-DETR:} dynamic anchor boxes are better queries for {DETR}.
+\newblock In \emph{{ICLR}}. OpenReview.net, 2022{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2022{\natexlab{b}})Liu, Mao, Wu, Feichtenhofer, Darrell,
+  and Xie]{ConvNeXT}
+Zhuang Liu, Hanzi Mao, Chao{-}Yuan Wu, Christoph Feichtenhofer, Trevor Darrell,
+  and Saining Xie.
+\newblock A convnet for the 2020s.
+\newblock In \emph{{CVPR}}, pages 11966--11976. {IEEE}, 2022{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2023)Liu, Wang, Wang, Liu, and Bai]{SparseTrack}
+Zelin Liu, Xinggang Wang, Cheng Wang, Wenyu Liu, and Xiang Bai.
+\newblock Sparsetrack: Multi-object tracking by performing scene decomposition
+  based on pseudo-depth.
+\newblock \emph{CoRR}, abs/2306.05238, 2023.
+
+\bibitem[Luiten et~al.(2021)Luiten, Osep, Dendorfer, Torr, Geiger,
+  Leal{-}Taix{\'{e}}, and Leibe]{HOTA}
+Jonathon Luiten, Aljosa Osep, Patrick Dendorfer, Philip H.~S. Torr, Andreas
+  Geiger, Laura Leal{-}Taix{\'{e}}, and Bastian Leibe.
+\newblock {HOTA:} {A} higher order metric for evaluating multi-object tracking.
+\newblock \emph{Int. J. Comput. Vis.}, 129\penalty0 (2):\penalty0 548--578,
+  2021.
+
+\bibitem[Luo et~al.(2024)Luo, Song, Ma, Wei, Yang, and Yang]{DiffusionTrack}
+Run Luo, Zikai Song, Lintao Ma, Jinlin Wei, Wei Yang, and Min Yang.
+\newblock Diffusiontrack: Diffusion model for multi-object tracking.
+\newblock In \emph{{AAAI}}, pages 3991--3999. {AAAI} Press, 2024.
+
+\bibitem[Lv et~al.(2024)Lv, Huang, Zhang, Lin, Han, and Zeng]{DiffMOT}
+Weiyi Lv, Yuhang Huang, Ning Zhang, Ruei{-}Sung Lin, Mei Han, and Dan Zeng.
+\newblock Diffmot: {A} real-time diffusion-based multiple object tracker with
+  non-linear prediction.
+\newblock In \emph{{CVPR}}, pages 19321--19330. {IEEE}, 2024.
+
+\bibitem[Maggiolino et~al.(2023)Maggiolino, Ahmad, Cao, and
+  Kitani]{Deep-OC-SORT}
+Gerard Maggiolino, Adnan Ahmad, Jinkun Cao, and Kris Kitani.
+\newblock Deep oc-sort: Multi-pedestrian tracking by adaptive
+  re-identification.
+\newblock \emph{arXiv preprint arXiv:2302.11813}, 2023.
+
+\bibitem[Mahmoudi et~al.(2019)Mahmoudi, Ahadi, and
+  Rahmati]{DBLP:journals/mta/MahmoudiAR19}
+Nima Mahmoudi, Seyed~Mohammad Ahadi, and Mohammad Rahmati.
+\newblock Multi-target tracking using cnn-based features: {CNNMTT}.
+\newblock \emph{Multim. Tools Appl.}, 78\penalty0 (6):\penalty0 7077--7096,
+  2019.
+
+\bibitem[Mancusi et~al.(2023)Mancusi, Panariello, Porrello, Fabbri, Calderara,
+  and Cucchiara]{TrackFlow}
+Gianluca Mancusi, Aniello Panariello, Angelo Porrello, Matteo Fabbri, Simone
+  Calderara, and Rita Cucchiara.
+\newblock Trackflow: Multi-object tracking with normalizing flows.
+\newblock In \emph{{ICCV}}, pages 9531--9543, 2023.
+
+\bibitem[Meinhardt et~al.(2022)Meinhardt, Kirillov, Leal{-}Taix{\'{e}}, and
+  Feichtenhofer]{TrackFormer}
+Tim Meinhardt, Alexander Kirillov, Laura Leal{-}Taix{\'{e}}, and Christoph
+  Feichtenhofer.
+\newblock Trackformer: Multi-object tracking with transformers.
+\newblock In \emph{{CVPR}}, pages 8834--8844. {IEEE}, 2022.
+
+\bibitem[Milan et~al.(2016)Milan, Leal{-}Taix{\'{e}}, Reid, Roth, and
+  Schindler]{MOT16}
+Anton Milan, Laura Leal{-}Taix{\'{e}}, Ian~D. Reid, Stefan Roth, and Konrad
+  Schindler.
+\newblock {MOT16:} {A} benchmark for multi-object tracking.
+\newblock \emph{CoRR}, abs/1603.00831, 2016.
+
+\bibitem[Pang et~al.(2021)Pang, Qiu, Li, Chen, Li, Darrell, and Yu]{QDTrack}
+Jiangmiao Pang, Linlu Qiu, Xia Li, Haofeng Chen, Qi Li, Trevor Darrell, and
+  Fisher Yu.
+\newblock Quasi-dense similarity learning for multiple object tracking.
+\newblock In \emph{{CVPR}}, pages 164--173. Computer Vision Foundation /
+  {IEEE}, 2021.
+
+\bibitem[Plaen et~al.(2024)Plaen, Marinello, Proesmans, Tuytelaars, and
+  Gool]{ConstrastiveDETR-MOT}
+Pierre{-}Fran{\c{c}}ois~De Plaen, Nicola Marinello, Marc Proesmans, Tinne
+  Tuytelaars, and Luc~Van Gool.
+\newblock Contrastive learning for multi-object tracking with transformers.
+\newblock In \emph{{WACV}}, pages 6853--6863. {IEEE}, 2024.
+
+\bibitem[Qin et~al.(2023)Qin, Zhou, Wang, Duan, Hua, and Tang]{MotionTrack}
+Zheng Qin, Sanping Zhou, Le Wang, Jinghai Duan, Gang Hua, and Wei Tang.
+\newblock Motiontrack: Learning robust short-term and long-term motions for
+  multi-object tracking.
+\newblock In \emph{{CVPR}}, pages 17939--17948. {IEEE}, 2023.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever]{CLIP}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  Gretchen Krueger, and Ilya Sutskever.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{{ICML}}, pages 8748--8763. {PMLR}, 2021.
+
+\bibitem[Rezatofighi et~al.(2019)Rezatofighi, Tsoi, Gwak, Sadeghian, Reid, and
+  Savarese]{G-IoU}
+Hamid Rezatofighi, Nathan Tsoi, JunYoung Gwak, Amir Sadeghian, Ian~D. Reid, and
+  Silvio Savarese.
+\newblock Generalized intersection over union: {A} metric and a loss for
+  bounding box regression.
+\newblock In \emph{{CVPR}}, pages 658--666. Computer Vision Foundation /
+  {IEEE}, 2019.
+
+\bibitem[Ristani et~al.(2016)Ristani, Solera, Zou, Cucchiara, and Tomasi]{IDF1}
+Ergys Ristani, Francesco Solera, Roger~S. Zou, Rita Cucchiara, and Carlo
+  Tomasi.
+\newblock Performance measures and a data set for multi-target, multi-camera
+  tracking.
+\newblock In \emph{{ECCV} Workshops {(2)}}, pages 17--35, 2016.
+
+\bibitem[Russakovsky et~al.(2015)Russakovsky, Deng, Su, Krause, Satheesh, Ma,
+  Huang, Karpathy, Khosla, Bernstein, Berg, and Fei{-}Fei]{ImageNet}
+Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma,
+  Zhiheng Huang, Andrej Karpathy, Aditya Khosla, Michael~S. Bernstein,
+  Alexander~C. Berg, and Li Fei{-}Fei.
+\newblock Imagenet large scale visual recognition challenge.
+\newblock \emph{Int. J. Comput. Vis.}, 115\penalty0 (3):\penalty0 211--252,
+  2015.
+
+\bibitem[Saraceni et~al.(2024)Saraceni, Motoi, Nardi, and Ciarfuglia]{AgriSORT}
+Leonardo Saraceni, Ionut~Marian Motoi, Daniele Nardi, and Thomas~A. Ciarfuglia.
+\newblock Agrisort: {A} simple online real-time tracking-by-detection framework
+  for robotics in precision agriculture.
+\newblock In \emph{{ICRA}}, pages 2675--2682. {IEEE}, 2024.
+
+\bibitem[Scott et~al.(2024)Scott, Uchida, Ding, Umemoto, Bunker, Kobayashi,
+  Koyama, Onishi, Kameda, and Fujii]{TeamTrack}
+Atom Scott, Ikuma Uchida, Ning Ding, Rikuhei Umemoto, Rory~P. Bunker, Ren
+  Kobayashi, Takeshi Koyama, Masaki Onishi, Yoshinari Kameda, and Keisuke
+  Fujii.
+\newblock Teamtrack: {A} dataset for multi-sport multi-object tracking in
+  full-pitch videos.
+\newblock In \emph{{CVPR} Workshops}, pages 3357--3366. {IEEE}, 2024.
+
+\bibitem[Seg{\`{u}} et~al.(2024)Seg{\`{u}}, Piccinelli, Li, Yang, Schiele, and
+  Gool]{SambaMOTR}
+Mattia Seg{\`{u}}, Luigi Piccinelli, Siyuan Li, Yung{-}Hsu Yang, Bernt Schiele,
+  and Luc~Van Gool.
+\newblock Samba: Synchronized set-of-sequences modeling for multiple object
+  tracking.
+\newblock \emph{CoRR}, abs/2410.01806, 2024.
+
+\bibitem[Seidenschwarz et~al.(2023)Seidenschwarz, Bras{\'{o}}, Serrano, Elezi,
+  and Leal{-}Taix{\'{e}}]{GHOST}
+Jenny Seidenschwarz, Guillem Bras{\'{o}}, Victor~Castro Serrano, Ismail Elezi,
+  and Laura Leal{-}Taix{\'{e}}.
+\newblock Simple cues lead to a strong multi-object tracker.
+\newblock In \emph{{CVPR}}, pages 13813--13823. {IEEE}, 2023.
+
+\bibitem[Shao et~al.(2018)Shao, Zhao, Li, Xiao, Yu, Zhang, and Sun]{CrowdHuman}
+Shuai Shao, Zijian Zhao, Boxun Li, Tete Xiao, Gang Yu, Xiangyu Zhang, and Jian
+  Sun.
+\newblock Crowdhuman: {A} benchmark for detecting human in a crowd.
+\newblock \emph{CoRR}, abs/1805.00123, 2018.
+
+\bibitem[Sun et~al.(2020)Sun, Jiang, Zhang, Xie, Cao, Hu, Kong, Yuan, Wang, and
+  Luo]{TransTrack}
+Peize Sun, Yi Jiang, Rufeng Zhang, Enze Xie, Jinkun Cao, Xinting Hu, Tao Kong,
+  Zehuan Yuan, Changhu Wang, and Ping Luo.
+\newblock Transtrack: Multiple-object tracking with transformer.
+\newblock \emph{CoRR}, abs/2012.15460, 2020.
+
+\bibitem[Sun et~al.(2022)Sun, Cao, Jiang, Yuan, Bai, Kitani, and
+  Luo]{DanceTrack}
+Peize Sun, Jinkun Cao, Yi Jiang, Zehuan Yuan, Song Bai, Kris Kitani, and Ping
+  Luo.
+\newblock Dancetrack: Multi-object tracking in uniform appearance and diverse
+  motion.
+\newblock In \emph{{CVPR}}, pages 20961--20970. {IEEE}, 2022.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{Attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{{NIPS}}, pages 5998--6008, 2017.
+
+\bibitem[Wang et~al.(2020)Wang, Zheng, Liu, Li, and Wang]{JDE}
+Zhongdao Wang, Liang Zheng, Yixuan Liu, Yali Li, and Shengjin Wang.
+\newblock Towards real-time multi-object tracking.
+\newblock In \emph{{ECCV} {(11)}}, pages 107--122. Springer, 2020.
+
+\bibitem[Welch et~al.(1995)Welch, Bishop, et~al.]{KF}
+Greg Welch, Gary Bishop, et~al.
+\newblock An introduction to the kalman filter.
+\newblock 1995.
+
+\bibitem[Wojke et~al.(2017)Wojke, Bewley, and Paulus]{Deep-SORT}
+Nicolai Wojke, Alex Bewley, and Dietrich Paulus.
+\newblock Simple online and realtime tracking with a deep association metric.
+\newblock In \emph{{ICIP}}, pages 3645--3649. {IEEE}, 2017.
+
+\bibitem[Wu et~al.(2021)Wu, Cao, Song, Wang, Yang, and Yuan]{TraDeS}
+Jialian Wu, Jiale Cao, Liangchen Song, Yu Wang, Ming Yang, and Junsong Yuan.
+\newblock Track to detect and segment: An online multi-object tracker.
+\newblock In \emph{{CVPR}}, pages 12352--12361. Computer Vision Foundation /
+  {IEEE}, 2021.
+
+\bibitem[Wu et~al.(2024)Wu, He, Wu, and Wang]{SportsHHI}
+Tao Wu, Runyu He, Gangshan Wu, and Limin Wang.
+\newblock Sportshhi: {A} dataset for human-human interaction detection in
+  sports videos.
+\newblock In \emph{{CVPR}}, pages 18537--18546. {IEEE}, 2024.
+
+\bibitem[Xiao et~al.(2024)Xiao, Cao, Luo, and Lan]{MambaTrack}
+Changcheng Xiao, Qiong Cao, Zhigang Luo, and Long Lan.
+\newblock Mambatrack: {A} simple baseline for multiple object tracking with
+  state space model.
+\newblock In \emph{{ACM} Multimedia}, pages 4082--4091. {ACM}, 2024.
+
+\bibitem[Xu et~al.(2021)Xu, Ban, Delorme, Gan, Rus, and
+  Alameda{-}Pineda]{TransCenter}
+Yihong Xu, Yutong Ban, Guillaume Delorme, Chuang Gan, Daniela Rus, and Xavier
+  Alameda{-}Pineda.
+\newblock Transcenter: Transformers with dense queries for multiple-object
+  tracking.
+\newblock \emph{CoRR}, abs/2103.15145, 2021.
+
+\bibitem[Yan et~al.(2023)Yan, Luo, Zhong, Gan, and Ma]{CO-MOT}
+Feng Yan, Weixin Luo, Yujie Zhong, Yiyang Gan, and Lin Ma.
+\newblock Bridging the gap between end-to-end and non-end-to-end multi-object
+  tracking, 2023.
+
+\bibitem[Yang et~al.(2023{\natexlab{a}})Yang, Odashima, Masui, and
+  Jiang]{C-BIoU}
+Fan Yang, Shigeyuki Odashima, Shoichi Masui, and Shan Jiang.
+\newblock Hard to track objects with irregular motions and similar appearances?
+  make it easier by buffering the matching space.
+\newblock In \emph{{WACV}}, pages 4788--4797. {IEEE}, 2023{\natexlab{a}}.
+
+\bibitem[Yang et~al.(2023{\natexlab{b}})Yang, Han, Yan, Zhang, Qi, Lu, and
+  Wang]{Hybrid-SORT}
+Mingzhan Yang, Guangxin Han, Bin Yan, Wenhua Zhang, Jinqing Qi, Huchuan Lu, and
+  Dong Wang.
+\newblock Hybrid-sort: Weak cues matter for online multi-object tracking.
+\newblock \emph{CoRR}, abs/2308.00783, 2023{\natexlab{b}}.
+
+\bibitem[You et~al.(2023)You, Yao, Bao, and Xu]{UMT}
+Sisi You, Hantao Yao, Bing{-}Kun Bao, and Changsheng Xu.
+\newblock {UTM:} {A} unified multiple object tracking model with identity-aware
+  feature enhancement.
+\newblock In \emph{{CVPR}}, pages 21876--21886. {IEEE}, 2023.
+
+\bibitem[Yu et~al.(2023)Yu, Wang, Li, Zhang, Zhang, and Tao]{MOTRv3}
+En Yu, Tiancai Wang, Zhuoling Li, Yuang Zhang, Xiangyu Zhang, and Wenbing Tao.
+\newblock Motrv3: Release-fetch supervision for end-to-end multi-object
+  tracking.
+\newblock \emph{CoRR}, abs/2305.14298, 2023.
+
+\bibitem[Yu et~al.(2020)Yu, Chen, Wang, Xian, Chen, Liu, Madhavan, and
+  Darrell]{BDD100K}
+Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu,
+  Vashisht Madhavan, and Trevor Darrell.
+\newblock {BDD100K:} {A} diverse driving dataset for heterogeneous multitask
+  learning.
+\newblock In \emph{{CVPR}}, pages 2633--2642. Computer Vision Foundation /
+  {IEEE}, 2020.
+
+\bibitem[Zeng et~al.(2022)Zeng, Dong, Zhang, Wang, Zhang, and Wei]{MOTR}
+Fangao Zeng, Bin Dong, Yuang Zhang, Tiancai Wang, Xiangyu Zhang, and Yichen
+  Wei.
+\newblock {MOTR:} end-to-end multiple-object tracking with transformer.
+\newblock In \emph{{ECCV} {(27)}}, pages 659--675. Springer, 2022.
+
+\bibitem[Zhang et~al.(2021)Zhang, Wang, Wang, Zeng, and Liu]{FairMOT}
+Yifu Zhang, Chunyu Wang, Xinggang Wang, Wenjun Zeng, and Wenyu Liu.
+\newblock Fairmot: On the fairness of detection and re-identification in
+  multiple object tracking.
+\newblock \emph{Int. J. Comput. Vis.}, 129\penalty0 (11):\penalty0 3069--3087,
+  2021.
+
+\bibitem[Zhang et~al.(2022{\natexlab{a}})Zhang, Sun, Jiang, Yu, Weng, Yuan,
+  Luo, Liu, and Wang]{ByteTrack}
+Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping
+  Luo, Wenyu Liu, and Xinggang Wang.
+\newblock Bytetrack: Multi-object tracking by associating every detection box.
+\newblock In \emph{{ECCV} {(22)}}, pages 1--21. Springer, 2022{\natexlab{a}}.
+
+\bibitem[Zhang et~al.(2022{\natexlab{b}})Zhang, Wang, and Zhang]{MOTRv2}
+Yuang Zhang, Tiancai Wang, and Xiangyu Zhang.
+\newblock Motrv2: Bootstrapping end-to-end multi-object tracking by pretrained
+  object detectors, 2022{\natexlab{b}}.
+
+\bibitem[Zhao et~al.(2024)Zhao, Lv, Xu, Wei, Wang, Dang, Liu, and
+  Chen]{RT-DETR}
+Yian Zhao, Wenyu Lv, Shangliang Xu, Jinman Wei, Guanzhong Wang, Qingqing Dang,
+  Yi Liu, and Jie Chen.
+\newblock Detrs beat yolos on real-time object detection.
+\newblock In \emph{{CVPR}}, pages 16965--16974. {IEEE}, 2024.
+
+\bibitem[Zheng et~al.(2024)Zheng, Lin, Zuo, Fu, and Pan]{NetTrack}
+Guangze Zheng, Shijie Lin, Haobo Zuo, Changhong Fu, and Jia Pan.
+\newblock Nettrack: Tracking highly dynamic objects with a net.
+\newblock In \emph{{CVPR}}, pages 19145--19155. {IEEE}, 2024.
+
+\bibitem[Zhou et~al.(2020)Zhou, Koltun, and
+  Kr{\"{a}}henb{\"{u}}hl]{CenterTrack}
+Xingyi Zhou, Vladlen Koltun, and Philipp Kr{\"{a}}henb{\"{u}}hl.
+\newblock Tracking objects as points.
+\newblock In \emph{{ECCV} {(4)}}, pages 474--490. Springer, 2020.
+
+\bibitem[Zhou et~al.(2022)Zhou, Yin, Koltun, and Kr{\"{a}}henb{\"{u}}hl]{GTR}
+Xingyi Zhou, Tianwei Yin, Vladlen Koltun, and Philipp Kr{\"{a}}henb{\"{u}}hl.
+\newblock Global tracking transformers.
+\newblock In \emph{{CVPR}}, pages 8761--8770. {IEEE}, 2022.
+
+\bibitem[Zhu et~al.(2021)Zhu, Su, Lu, Li, Wang, and Dai]{DeformableDETR}
+Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai.
+\newblock Deformable {DETR:} deformable transformers for end-to-end object
+  detection.
+\newblock In \emph{{ICLR}}. OpenReview.net, 2021.
+
+\end{thebibliography}

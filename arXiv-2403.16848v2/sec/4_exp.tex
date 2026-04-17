@@ -1,0 +1,327 @@
+\section{Experiments}
+\label{sec:exps}
+
+\subsection{Datasets and Metrics}
+\label{sec:datasets-and-metrics}
+
+% \vspace{2pt}
+\noindent \textbf{Datasets.}
+To evaluate MOTIP, we select a variety of challenging benchmarks. 
+DanceTrack~\cite{DanceTrack} is a multi-person tracking dataset composed of $100$ videos of various types of group dances. 
+SportsMOT~\cite{SportsMOT} is a dataset focused on athlete tracking, composed of $240$ sports broadcast videos.
+BFT~\cite{NetTrack} is a high-maneuverability target tracking dataset that includes $22$ bird species from around the world, consisting of $106$ video clips.
+These benchmarks feature numerous serious challenges commonly face in multi-object tracking, such as frequent occlusions, irregular movements, high-speed motion, and similar appearance. 
+This will help us fully verify the robustness and generalization ability of MOTIP in different scenarios.
+
+
+\vspace{2pt}
+\noindent \textbf{Metrics.}
+We mainly use the Higher Order Tracking Accuracy (HOTA)~\cite{HOTA} to evaluate our method since it provides a balanced way to measure both object detection accuracy (DetA) and association accuracy (AssA).
+We also list the MOTA~\cite{MOTA} and IDF1~\cite{IDF1} metrics in our experiments.
+% experimental results.
+
+
+
+\subsection{Implementation Details}
+\label{sec:implementation-details}
+
+% \vspace{2pt}
+\noindent \textbf{Network.}
+In practice, we select Deformable DETR~\cite{DeformableDETR} with a ResNet-50~\cite{ResNet} backbone as our default DETR detector because it is a versatile option for downstream tasks~\cite{MOTR, ConstrastiveDETR-MOT}. Similar to previous work~\cite{MeMOTR, CO-MOT, MOTRv3}, we also utilize the COCO~\cite{COCO} pre-trained weights as initialization.
+We apply relative position encoding in the ID Decoder because tracking focuses more on relative temporal relationships rather than absolute timestamps.
+To minimize unnecessary additional modules, the hidden dimension throughout the entire model is kept consistent with Deformable DETR, which is $C = 256$. 
+Since the ID dictionary can be reused, it is only necessary to ensure that $K$ is not less than the maximum number of targets per frame. Here, we set $K$ to $50$ for simplicity.
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{2pt}{
+    \begin{tabular}{l|ccccc}
+      \toprule[2pt]
+      Methods & HOTA & DetA & AssA & MOTA & IDF1 \\
+      \midrule[1pt]
+      \textit{w/o extra data:} \\
+      FairMOT~\cite{FairMOT} & 39.7 & 66.7 & 23.8 & 82.2 & 40.8 \\
+      CenterTrack~\cite{CenterTrack} & 41.8 & 78.1 & 22.6 & 86.8 & 35.7 \\
+      TraDeS~\cite{TraDeS} & 43.3 & 74.5 & 25.4 & 86.2 & 41.2 \\
+      TransTrack~\cite{TransTrack} & 45.5 & 75.9 & 27.5 & 88.4 & 45.2 \\
+      ByteTrack~\cite{ByteTrack} & 47.7 & 71.0 & 32.1 & 89.6 & 53.9 \\
+      GTR~\cite{GTR} & 48.0 & 72.5 & 31.9 & 84.7 & 50.3 \\
+      QDTrack~\cite{QDTrack} & 54.2 & 80.1 & 36.8 & 87.7 & 50.4 \\
+      MOTR~\cite{MOTR} & 54.2 & 73.5 & 40.2 & 79.7 & 51.5 \\
+      OC-SORT~\cite{OC-SORT} & 55.1 & 80.3 & 38.3 & 92.0 & 54.6 \\
+      StrongSORT~\cite{StrongSORT} & 55.6 & 80.7 & 38.6 & 91.1 & 55.2 \\
+      C-BIoU~\cite{C-BIoU}& 60.6 & 81.3 & 45.4 & 91.6 & 61.6 \\
+      Hybrid-SORT~\cite{Hybrid-SORT} & 62.2 & / & / & 91.6 & 63.0 \\
+      DiffMOT~\cite{DiffMOT} & 62.3 & \bf 82.5 & 47.2 & \bf 92.8 & 63.0 \\
+      MeMOTR~\cite{MeMOTR} & 63.4 & 77.0 & 52.3 & 85.4 & 65.5 \\
+      CO-MOT~\cite{CO-MOT} & 65.3 & 80.1 & 53.5 & 89.3 & 66.5 \\
+      % Hybrid-SORT-ReID~\cite{Hybrid-SORT} & 65.7 & / & / & \bf \textcolor{blue}{91.8} & 67.4 \\
+      MOTIP (ours) & \bf 69.6 & 80.4 & \bf 60.4 & 90.6 & \bf 74.7 \\
+      \midrule[1pt]
+      \textit{\textcolor{gray}{with extra data:}} \\
+      \textcolor{gray}{MOTRv3~\cite{MOTRv3}} & \textcolor{gray}{68.3} & / & / & \textcolor{gray}{91.7} & \textcolor{gray}{70.1} \\
+      \textcolor{gray}{CO-MOT~\cite{CO-MOT}} & \textcolor{gray}{69.4} & \textcolor{gray}{82.1} & \textcolor{gray}{58.9} & \textcolor{gray}{91.2} & \textcolor{gray}{71.9} \\
+      \textcolor{gray}{MOTRv2~\cite{MOTRv2}} & \textcolor{gray}{69.9} & \bf \textcolor{gray}{83.0} & \textcolor{gray}{59.0} & \bf \textcolor{gray}{91.9} & \textcolor{gray}{71.7} \\
+      \textcolor{gray}{MOTIP (ours)} & \bf \textcolor{gray}{72.0} & \textcolor{gray}{81.8} & \bf \textcolor{gray}{63.5} & \bf \textcolor{gray}{91.9} & \bf \textcolor{gray}{76.8} \\
+      \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Performace comparison with state-of-the-art methods on the DanceTrack~\cite{DanceTrack} test set. The best result is shown in \textbf{bold}.}
+  \label{tab:sota-dancetrack}
+\end{table}
+
+\vspace{2pt}
+\noindent \textbf{Training.}
+As in the prior work~\cite{MeMOTR, MOTRv2}, we use several common data augmentation methods, such as random resize, crop, and color jitter. The shorter and longer side of the input image is resized to $800$ and $1440$, respectively. 
+
+In each training iteration, we randomly sample $T+1$ frames of images with random intervals, perform ID prediction on the subsequent $T$ frames, and supervise them with~\cref{eq:loss}. 
+To reduce computational costs, we only backpropagate the gradients for the DETR on four of these frames, while the remaining $T-3$ frames are processed in the no-gradient mode using \textit{torch.no\_grad()}.
+By decoupling the detection and association problems and allowing the ID Decoder to use attention masks~\cite{Attention} to ensure future invisibility, our method can achieve high parallelism and be GPU-friendly. 
+As a result, MOTIP can be efficiently trained using 8 NVIDIA RTX 4090 GPUs. For instance, training on DanceTrack~\cite{DanceTrack} takes less than one day.
+More details and discussions about the training setups can be found in \cref{sec:supp-training}.
+
+\vspace{2pt}
+\noindent \textbf{Hyperparameters.}
+In our experiments, the supervision weight coefficients $\lambda_{\textit{cls}}$, $\lambda_{\textit{L1}}$, $\lambda_{\textit{giou}}$ and $\lambda_{\textit{id}}$ are set to $2.0$, $5.0$, $2.0$ and $1.0$. 
+The maximum temporal length $T$ is set to $29$, $59$, and $19$ for DanceTrack, SportsMOT, and BFT, respectively. 
+The inference thresholds $\lambda_\text{det}$, $\lambda_\text{new}$, and $\lambda_\text{id}$ are set to $0.3$, $0.6$, $0.2$.
+For the training augmentation parameters, we set $\lambda_\text{occ} = \lambda_\text{sw} = 0.5$.
+Although fine-tuning some hyperparameters on different datasets may yield better results, for simplicity, we strive to maintain their consistency. 
+
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{2pt}{
+    \begin{tabular}{l|ccccc}
+      \toprule[2pt]
+      Methods & HOTA & DetA & AssA & MOTA & IDF1 \\
+      \midrule[1pt]
+      \textit{w/o extra data:} \\
+      FairMOT~\cite{FairMOT} & 49.3 & 70.2 & 34.7 & 86.4 & 53.5\\
+      QDTrack~\cite{QDTrack} & 60.4 & 77.5 & 47.2 & 90.1 & 62.3\\
+      ByteTrack~\cite{ByteTrack} & 62.1 & 76.5 & 50.5 & 93.4 & 69.1 \\
+      TrackFormer~\cite{TrackFormer} & 63.3 & 66.0 & 61.1 & 74.1 & 72.4 \\
+      OC-SORT~\cite{OC-SORT} & 68.1 & \bf 84.8 & 54.8 & \bf 93.4 & 68.0 \\
+      MeMOTR~\cite{MeMOTR} & 68.8 & 82.0 & 57.8 & 90.2 & 69.9 \\
+      MOTIP (ours) & \bf 72.6 & 83.5 & \bf 63.2 & 92.4 & \bf 77.1 \\
+      \midrule[1pt]
+      \textit{\textcolor{gray}{with extra data:}} \\
+      \textcolor{gray}{GTR~\cite{GTR}} & \textcolor{gray}{54.5} & \textcolor{gray}{64.8} & \textcolor{gray}{45.9} & \textcolor{gray}{67.9} & \textcolor{gray}{55.8} \\
+      \textcolor{gray}{CenterTrack~\cite{CenterTrack}} & \textcolor{gray}{62.7} & \textcolor{gray}{82.1} & \textcolor{gray}{48.0} & \textcolor{gray}{90.8} & \textcolor{gray}{60.0} \\
+      \textcolor{gray}{ByteTrack~\cite{ByteTrack}} & \textcolor{gray}{62.8} & \textcolor{gray}{77.1} & \textcolor{gray}{51.2} & \textcolor{gray}{94.1} & \textcolor{gray}{69.8} \\
+      \textcolor{gray}{TransTrack~\cite{TransTrack}} & \textcolor{gray}{68.9} & \textcolor{gray}{82.7} & \textcolor{gray}{57.5} & \textcolor{gray}{92.6} & \textcolor{gray}{71.5} \\
+      \textcolor{gray}{OC-SORT~\cite{OC-SORT}} & \textcolor{gray}{71.9} & \textcolor{gray}{86.4} & \textcolor{gray}{59.8} & \textcolor{gray}{94.5} & \textcolor{gray}{72.2} \\
+      \textcolor{gray}{DiffMOT~\cite{DiffMOT}} & \textcolor{gray}{72.1} & \textcolor{gray}{86.0} & \textcolor{gray}{60.5} & \textcolor{gray}{94.5} & \textcolor{gray}{72.8} \\
+      % \textcolor{gray}{} & \textcolor{gray}{} & \textcolor{gray}{} & \textcolor{gray}{} & \textcolor{gray}{} & \textcolor{gray}{} \\
+      \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Performace comparison with state-of-the-art methods on the SportsMOT~\cite{SportsMOT} test set. The best is shown in \textbf{bold}. The results of existing methods are from prior work~\cite{SportsMOT, MeMOTR, SambaMOTR}.}
+  \label{tab:sota-sportsmot}
+\end{table}
+
+
+
+\subsection{Comparisons with State-of-the-art Methods}
+\label{sec:sota}
+
+We compare MOTIP with numerous previous methods on the DanceTrack~\cite{DanceTrack}, SportsMOT~\cite{SportsMOT}, and BFT~\cite{NetTrack} benchmarks, as shown in~\cref{tab:sota-dancetrack},~\cref{tab:sota-sportsmot}, and~\cref{tab:sota-bft}, respectively. 
+For recent tracking-by-query methods~\cite{MOTR, MOTRv2} that also use DETR, studies~\cite{MeMOTR, MOTRv3, SambaMOTR} have shown that the choice of different DETR~\cite{DeformableDETR, DAB-DETR} and backbone~\cite{ResNet, ConvNeXT} networks can significantly impact performance. Therefore, we chose Deformable DETR~\cite{DeformableDETR} with a ResNet-50~\cite{ResNet} backbone as the competing platform to ensure a fair comparison. 
+Some methods~\cite{MOTRv2, CO-MOT, MOTRv3, SportsMOT} use extra detection datasets to simulate video clips for joint training. We argue this approach is detrimental to the robustness of end-to-end, especially long-term modeling methods, as detailed and discussed in \cref{sec:supp-rethinking} and other research~\cite{MeMOTR, SambaMOTR}. Therefore, we primarily compare results without using additional datasets and still demonstrate superior performance. 
+
+
+
+\vspace{2pt}
+\noindent \textbf{DanceTrack.}
+The complex scenarios of frequent occlusions and irregular motion pose a severe challenge to heuristic algorithms~\cite{ByteTrack, FairMOT}. 
+Methods such as Hybrid-SORT~\cite{Hybrid-SORT}, C-BIoU~\cite{C-BIoU}, and others~\cite{DiffMOT, StrongSORT}, despite utilizing a more powerful detector~\cite{YOLOX}, more intricate manual designs, and additional tracking cues to enhance performance, are still significantly outperformed by MOTIP. 
+Compared to the strong competitor CO-MOT~\cite{CO-MOT}, which also uses Deformable DETR~\cite{DeformableDETR}, we achieve a new state-of-the-art result with a notable lead of $4.3$ HOTA and $6.9$ AssA, even surpassing some outstanding results~\cite{MOTRv3, CO-MOT} that using additional datasets for training (as shown in the lower of~\cref{tab:sota-dancetrack}). 
+Such impressive performance demonstrates the considerable potential of our approach in extremely challenging scenarios. 
+
+
+
+\vspace{2pt}
+\noindent \textbf{SportsMOT.}
+Sports broadcasts involve frequent camera movements, accompanied by athletes' high-speed movements and repeated interactions.
+OC-SORT~\cite{OC-SORT} effectively handles sudden stops and starts by explicitly modeling non-linear movements, resulting in a significant improvement over its predecessor~\cite{ByteTrack}.
+In experiments, our proposed MOTIP significantly outperforms all previous methods by a considerable margin while also surpasses competitors~\cite{MeMOTR, TrackFormer} using the same detector~\cite{DeformableDETR}.
+To avoid introducing additional engineering challenges and intricate remedies, as elaborated in \cref{sec:supp-rethinking}, we have not provided the results with extra training datasets like~\cite{DiffMOT, MotionTrack, Deep-EIoU}. 
+However, our method, trained solely on the SportsMOT train set, still surpasses many joint training methods~\cite{OC-SORT, DiffMOT, TransTrack} especially on the association accuracy (AssA), as shown in the lower part of~\cref{tab:sota-sportsmot}, demonstrating our commendable performance and potential. 
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{2pt}{
+    \begin{tabular}{l|ccccc}
+      \toprule[2pt]
+      Methods & HOTA & DetA & AssA & MOTA & IDF1 \\
+      \midrule[1pt]
+      % \textit{w/o extra data:} \\
+      JDE~\cite{JDE} & 30.7 & 40.9 & 23.4 & 35.4 & 37.4 \\
+      CSTrack~\cite{CSTrack} & 33.2 & 47.0 & 23.7 & 46.7 & 34.5 \\
+      FairMOT~\cite{FairMOT} & 40.2 & 53.3 & 28.2 & 56.0 & 41.8 \\
+      TransCenter~\cite{TransCenter} & 60.0 & 66.0 & 61.1 & 74.1 & 72.4 \\
+      SORT~\cite{SORT} & 61.2 & 60.6 & 62.3 & 75.5 & 77.2 \\
+      ByteTrack~\cite{ByteTrack} & 62.5 & 61.2 & 64.1 & \bf 77.2 & \bf 82.3 \\
+      TrackFormer~\cite{TrackFormer} & 63.3 & 66.0 & 61.1 & 74.1 & 72.4 \\
+      CenterTrack~\cite{CenterTrack} & 65.0 & 58.5 & 54.0 & 60.2 & 61.0 \\
+      OC-SORT~\cite{OC-SORT} & 66.8 & 65.4 & 68.7 & 77.1 & 79.3 \\
+      MOTIP (ours) & \bf 70.5 & \bf 69.6 & \bf 71.8 & 77.1 & 82.1 \\
+      \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Performace comparison with state-of-the-art methods on the BFT~\cite{NetTrack} test set. The best performance is shown in \textbf{bold}. The results of existing methods are derived from~\cite{NetTrack} and~\cite{SambaMOTR}.}
+  \label{tab:sota-bft}
+\end{table}
+
+
+\vspace{2pt}
+\noindent \textbf{BFT.}
+Tracking birds differs in many ways from tracking humans~\cite{MOT16, MOT20, DanceTrack, SportsMOT, TeamTrack}. 
+On the one hand, birds have highly dynamic movements due to their three-dimensional activity space, compared to ground targets. 
+On the other hand, their appearance is often more similar due to the absence of artificial distinctions such as clothing.
+Therefore, this presents a challenging new problem that is different from previous ones. 
+Nevertheless, as shown in~\cref{tab:sota-bft}, our MOTIP has established a new state-of-the-art result with $70.5$ HOTA and $71.8$ AssA. 
+This helps demonstrate the generalization ability of our method across different scenarios. 
+
+
+
+
+
+\subsection{Ablations}
+\label{sec:ablation}
+
+We conduct our ablation experiments on DanceTrack~\cite{DanceTrack} because it is challenging and offers a large-scale training set that better unlocks the model's potential. 
+Unless otherwise stated, all trajectory augmentation techniques will not be used, \ie, $\lambda_\text{occ} = \lambda_\text{sw} = 0.0$. 
+More details and analyses will be elaborated in \cref{sec:supp-ablation}. 
+
+
+
+\vspace{2pt}
+\noindent \textbf{Hungarian Algorithm.}
+The Hungarian algorithm is a commonly used approach for finding global optimal solutions~\cite{ByteTrack, OC-SORT}. 
+However, by default, we do not use the Hungarian algorithm in our method, but rather opt for the more straightforward inference procedure described in~\cref{sec:inference}. 
+Nonetheless, we explore its impact on our MOTIP.
+As shown in the bottom half of~\cref{tab:self}, it does not provide considerable benefits to our method. 
+We believe this is because our model inherently possesses the ability to find optimal solutions, which also indicates that our approach is far removed from traditional heuristic algorithms.
+
+
+
+\vspace{2pt}
+\noindent \textbf{Self-Attention in ID Decoder.}
+Earlier, we mentioned that MOTIP can find global optimal solutions. We believe this can be attributed to the self-attention layers in the ID Decoder. 
+We perform an ablation study on this design in~\cref{tab:self}. 
+Not surprisingly, using only the decoder layers can still achieve acceptable tracking performance.
+However, we argue that self-attention layers are crucial for better tracking. This is because they help the current objects exchange identity information during inference, thereby preventing confusion among similar targets. 
+Therefore, the impact of the Hungarian algorithm is amplified, which is why you can observe a remarkable improvement.
+When trajectory augmentation is introduced, the performance gap between the approach without self-attention layers and the final MOTIP further widens, underscoring the critical role of self-attention layers. 
+
+
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{3.5pt}{
+    \begin{tabular}{c|cc|ccccc}
+    \toprule[2pt]
+    \textit{self} & \textit{hung} & \textit{aug} & HOTA & DetA & AssA & MOTA & IDF1 \\ 
+    \midrule[1pt]
+    &&& 57.7 & \bf 76.3 & 43.9 & 85.5 & 56.1 \\
+    & \checkmark & & 59.7 & 75.8 & 47.2 & \bf 85.6 & 59.9 \\
+    & \checkmark & \checkmark & 60.8 & 75.5 & 49.3 & 83.7 & 62.5 \\
+    & & \checkmark & 60.2 & 75.4 & 48.2 & 82.0 & 61.3 \\
+    \midrule[1pt]
+    \checkmark & & & 59.5 & 75.3 & 47.2 & 85.6 & 61.1 \\
+    \checkmark & \checkmark & & 59.9 & 75.1 & 47.9 & 85.6 & 62.2 \\
+    \checkmark & \checkmark & \checkmark & \bf 62.2 & 75.2 & \bf 51.8 & 85.4 & \bf 65.6 \\
+    \rowcolor{gray!20} \checkmark & & \checkmark & \bf 62.2 & 75.3 & 51.5 & 85.2 & 64.8 \\
+    \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Evaluate the impact of different components and strategies. Let \textit{self}, \textit{hung}, and \textit{aug} symbolize the self-attention layer, Hungarian algorithm, and trajectory augmentation, respectively. The \colorbox{gray!20}{gray} background is the choice for our final experiment.}
+  \label{tab:self}
+\end{table}
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{5pt}{
+    \begin{tabular}{c|c|c|ccc}
+      \toprule[2pt]
+      \# & \textit{Train} & \textit{Form} & HOTA & AssA & IDF1 \\
+      \midrule[1pt]
+       \# 1 & \multirow{3}{*}{\textit{Two-Stage}} & \textit{re-id} & 29.4 & 11.5 & 22.1 \\
+       \# 2 & & \textit{contra} & 41.0 & 22.6 & 36.4 \\
+       \# 3 & & \textit{id-pred} & 55.4 & 41.1 & 55.7 \\
+      \midrule[1pt]
+       \# 4 & \multirow{7}{*}{\textit{One-Stage}} & \textit{re-id} & 41.0 & 22.5 & 35.0 \\
+       \# 5 & & \textit{re-id$^\ddag$} & 50.6 & 34.7 & 50.9 \\
+       \# 6 & & \textit{contra} & 49.8 & 33.0 & 47.1 \\
+       \# 7 & & \textit{contra$^\ddag$} & 52.6 & 37.3 & 54.0 \\
+       \# 8 & & \textit{$\star$contra} & 51.2 & 35.0 & 48.1 \\
+       \# 9 & & \textit{$\star$contra$^\ddag$} & 54.5 & 40.3 & 55.5 \\
+       \rowcolor{gray!20} \# 10 & & \textit{id-pred} & \bf 59.5 & \bf 47.2 & \bf 61.1 \\
+      \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{
+  Comparison with common ReID pipelines. 
+  % In column \textit{Train}, \textit{Two} and \textit{One} represent two-stage and one-stage training strategies. 
+  As the tracking formulation (\textit{Form}), \textit{re-id} and \textit{contra} represent training the model using the formula from two well-known ReID methods,~\cite{FairMOT} and~\cite{ConstrastiveDETR-MOT}, respectively, and inference is based on cosine similarity.
+  The \textit{id-pred} indicates our proposed MOTIP.
+  $\ddag$ and $\star$ represent the use of the Hungarian algorithm and the trajectory enhancement module, respectively.
+  }
+  \label{tab:formula}
+\end{table}
+
+
+
+
+
+\vspace{2pt}
+\noindent \textbf{Comparison with ReID Pipelines.}
+Since our MOTIP also uses object-level features as tracking cues, it can easily be mistaken for a type of ReID method. 
+In~\cref{tab:formula}, we compare two ReID learning pipelines derived from~\cite{FairMOT} and~\cite{ConstrastiveDETR-MOT}, identified as \textit{re-id} and \textit{contra}, respectively.
+In the upper section (\#1 to \#3) of~\cref{tab:formula}, we perform experiments using the frozen, well-trained DETR weights. These results clearly illustrate that our method shows significant advantages over the other two formulations under the same object features.
+In the remaining part of~\cref{tab:formula}, we jointly train all network parameters in a one-stage manner.
+To eliminate the influence of introducing additional structures, we incorporate a trajectory enhancement module, identical to the structure of our ID Decoder, into some experiments, denoted as $\star$.
+The experimental results demonstrate that, whether utilizing a trajectory enhancement module or an advanced assignment strategy (Hungarian algorithm, refer to $\ddag$), these methods still lag behind our MOTIP.
+This can be attributed to MOTIP's ability to manage historical tracklets with greater flexibility, as visualized and discussed further in \cref{sec:supp-visualization-ID-decoder}.
+In contrast, ReID methods~\cite{FairMOT, JDE, ConstrastiveDETR-MOT} employ heuristic algorithms to integrate historical information and perform similarity calculation independently, which limits the model's adaptability.
+Furthermore, we emphasize that the incorporation and interaction of ID information can enhance the model's capability to distinguish similar trajectories in complex scenarios while facilitating better assignment decisions.
+Incidentally, the introduction of the ID field also enables the trajectory augmentation mentioned in~\cref{sec:training}, further boosting the tracking performance, as shown in~\cref{tab:trajectory-augmentation}.
+
+
+
+
+\vspace{2pt}
+\noindent \textbf{Trajectory Augmentation.}
+In~\cref{tab:trajectory-augmentation}, we explore the hyperparameters of the two different trajectory augmentation approaches mentioned in~\cref{sec:training}.
+The performance significantly improves when $\lambda_\text{occ}$ is set to $0.5$. 
+However, if too many tokens are discarded ($\lambda_\text{occ} = 1.0$), it can undermine the results due to excessive difficulty. 
+Set $\lambda_\text{occ}$ to $0.5$, when progressively increasing the $\lambda_\text{sw}$ from $0.2$ to $0.8$, our method achieves the best performance while $\lambda_\text{sw}$ is set to $0.5$. 
+Therefore, we use $\lambda_\text{occ} = \lambda_\text{sw} = 0.5 $ to conduct experiments as the final results in~\cref{sec:sota}.
+It should be noted that using different augmentation hyperparameters on different datasets can yield better performance. However, to avoid over-focusing on engineering tricks, we use this unified setting across all datasets. 
+
+
+\begin{table}[t]
+  \centering
+  \setlength{\tabcolsep}{5pt}{
+    \begin{tabular}{cc|ccccc}
+    \toprule[2pt]
+    $\lambda_{\textit{occ}}$ & $\lambda_{\textit{sw}}$ & HOTA & DetA & AssA & MOTA & IDF1 \\ 
+    \midrule[1pt]
+      0.0 & 0.0 & 59.5 & 75.3 & 47.2 & 85.6 & 61.1 \\
+      0.5 & 0.0 & 60.7 & 75.0 & 49.4 & 85.2 & 62.7 \\
+      1.0 & 0.0 & 58.6 & \bf 75.5 & 45.7 & \bf 85.7 & 59.8 \\
+    \midrule[1pt]
+      0.5 & 0.2 & 61.6 & 75.4 & 50.5 & 85.4 & 64.1 \\
+      \rowcolor{gray!20} 0.5 & 0.5 & \bf 62.2 & 75.3 & \bf 51.5 & 85.2 & \bf 64.8 \\
+      0.5 & 0.8 & 59.8 & 75.0 & 47.9 & 82.7 & 61.8 \\
+    \bottomrule[2pt]
+    \end{tabular}
+  }
+  \caption{Exploration of the hyperparameters for the trajectory augmentation techniques mentioned in~\cref{sec:training}. The \colorbox{gray!20}{gray} background is the choice for our final experiment.}
+  \label{tab:trajectory-augmentation}
+\end{table}

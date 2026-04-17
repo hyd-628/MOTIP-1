@@ -1,0 +1,21 @@
+\section{Related Work}
+\label{sec:related}
+
+\vspace{2pt}
+\noindent \textbf{Tracking-by-Detection} 
+is the most widely used paradigm for multi-object tracking in the community. These methods~\cite{ByteTrack, SORT, AgriSORT} employ post-processing strategies to associate detection results with historical trajectories, thereby achieving online multiple object tracking frame by frame. 
+Most of them~\cite{SORT, ByteTrack} rely on Kalman filter~\cite{KF} to handle linear pedestrian motion~\cite{MOT15, MOT16, DIVOTrack} and leverage ReID features~\cite{Deep-SORT, DBLP:conf/icmcs/ChenAZS18, DBLP:journals/mta/MahmoudiAR19, FairMOT, JDE, Deep-OC-SORT, HATReID-MOT} to incorporate object appearance cues.
+In recent years, many methods~\cite{OC-SORT, C-BIoU, BoT-SORT, Hybrid-SORT, TrackFlow, DeconfuseTrack, SparseTrack, LongTailMOT, GHOST, QuoVadis, UMT, OccTrack, MOTSync, QuoVadis} have adopted more complicated modeling and matching approaches or introduced additional multimodal information to mitigate the limitations of manual algorithms in complex scenarios~\cite{DanceTrack, SportsMOT}.
+Our proposed MOTIP also structurally decouples detection and association, but it relies on learnable models rather than heuristic algorithms.
+While some modern approaches~\cite{MotionTrack, MambaTrack+, MambaTrack, DiffMOT, DiffusionTrack} also utilize learnable modules to capture motion patterns, they still depend on handcrafted decisions to accomplish object association.
+In contrast, our method incorporates the decision-making process into the end-to-end pipeline, which significantly highlights the uniqueness of our approach.
+
+
+\vspace{2pt}
+\noindent \textbf{Tracking-by-Propagation} 
+is a recently popular end-to-end multiple object tracking paradigm. 
+Inspired by query-based detection models~\cite{DETR, DAB-DETR, DeformableDETR}, they~\cite{MOTR, TrackFormer} extended the detect queries to the tracking task, using track queries to represent tracked targets and propagate them through the video sequence. There are also some methods~\cite{MQT, MeMOT} that employ tailored query-based model variants. 
+Due to the flexibility of end-to-end trainable models, they are more adaptable to tracking in complex scenarios~\cite{DanceTrack}.
+Subsequent works~\cite{MeMOT, MeMOTR, SambaMOTR} have focused on long-term modeling, further enhancing the training performance.
+Nevertheless, some studies~\cite{CO-MOT, MOTRv3, MOTRv2} have pointed out irreconcilable conflicts in the process of joint detection and tracking and attempted to alleviate this issue.
+Although our MOTIP also utilizes a query-based detection model~\cite{DeformableDETR}, we do not fall into this paradigm because our object detection and association are performed sequentially in two separate modules, rather than simultaneously. 

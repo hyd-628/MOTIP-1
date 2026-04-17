@@ -1,0 +1,151 @@
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figs/overview.pdf}
+    \caption{\textbf{Overview of MOTIP.} There are three primary components: a DETR detector detects objects, a learnable ID dictionary represents different identities, and an ID Decoder predicts the ID labels of current objects, as we detailed in~\cref{sec:motip-architecture}. We combine object features with their corresponding ID embeddings to form the historical trajectories $\mathcal{T}_{t-T:t-1}$. Subsequently, the ID tokens are regarded as identity prompts, and the ID Decoder performs in-context ID prediction based on them, as discussed in~\cref{sec:in-context-ID-prediction} and~\cref{sec:motip-architecture}.}
+\label{fig:overview}
+\end{figure*}
+
+In this section, we detail our proposed method, MOTIP, which treats multiple object tracking as an in-context ID prediction task.
+Firstly, in~\cref{sec:in-context-ID-prediction}, we introduce a novel perspective on how to formulate object association in MOT as an ID prediction problem. 
+Subsequently, in~\cref{sec:motip-architecture}, we provide a detailed explanation of each component within MOTIP.
+Finally, in~\cref{sec:training} and~\cref{sec:inference}, we further illustrate the processes of training and inference.
+
+
+
+
+\subsection{In-context ID Prediction}
+\label{sec:in-context-ID-prediction}
+
+In multiple object tracking data, different trajectories are annotated with distinct ID labels. Therefore, some works~\cite{FairMOT} adopt classification loss to directly supervise the model in distinguishing different identities. 
+However, during inference, the model will encounter unseen trajectories, which means it needs to predict out-of-distributed labels, leading to generalization issues. As a result, additional post-processing steps must be employed to complete the inference, such as using cosine similarity to determine object-matching results. 
+
+Upon deep reflection, we believe this is due to the difference between ID labels in MOT and traditional classification tasks~\cite{ImageNet}.
+In MOT, the labels of the trajectories are actually used to indicate a certain consistency rather than specific semantic information.
+In other words, for a trajectory, as long as the ID label remains consistent across each frame, it is acceptable and does not need a specific label.
+For example, in~\cref{fig:in-context-prediction}, the ID labels of these four objects are marked as \textit{1 2 3 4} in the ground truth file. However, we can also use \textit{8 5 7 3} to represent them. As long as the labels remain consistent in subsequent frames (as shown on the right), it will be considered a correct result.
+
+
+Based on the above analysis, MOT can be regarded as a special label prediction problem where target labels are determined by historical trajectory identity information. 
+Let $\mathcal{T}_{t-1}$ represent the historical trajectories, where $\mathcal{T}_{t-1} = \{\mathcal{T}_{t-1}^1, \mathcal{T}_{t-1}^2, \cdots, \mathcal{T}_{t-1}^M\}$ with each $\mathcal{T}_{t-1}^m$ representing a trajectory with a consistent identity. 
+Simultaneously, we randomly assign an ID label $k_m$ to each trajectory $\mathcal{T}_{t-1}^m$ ensuring $1 \leq k_m \leq K$.
+When a new frame $I_t$ is input, for any detected object $o_t$, if it belongs to the $m$-th trajectory $\mathcal{T}^m$, its correct ID label prediction result should be $k_m$. 
+Since this prediction objective is based on the identity information $k$ attached to the historical trajectories, we refer to it as \textit{in-context ID prediction}, where the assigned label $k$ serves as an in-context prompt.
+In~\cref{fig:in-context-prediction}, we have provided some examples.
+Due to this formulation, the ID prediction results for any unseen trajectories will remain within the distribution of the training procedure, \ie, $1 \leq k \leq K$, thereby addressing the generalization dilemma. 
+
+
+
+\subsection{MOTIP Architecture}
+\label{sec:motip-architecture}
+
+The overall architecture of MOTIP is surprisingly simple, as shown in~\cref{fig:overview}. It contains three main components, which we will detail below: 
+\textit{a DETR~\cite{DeformableDETR} detector} to detect objects and extract their object-level features, \textit{a learnable ID dictionary} to represent different in-context identity information, and \textit{an ID Decoder} to predict ID labels based on historical trajectories. 
+
+\vspace{2pt}
+\noindent \textbf{DETR Detector.}
+We use Deformable DETR~\cite{DeformableDETR}, an end-to-end object detection model, as our detector. 
+Starting from an input image $I_t$, the CNN~\cite{ResNet} backbone and transformer encoder extract and enhance the image features. 
+Subsequently, the transformer decoder generates the output embeddings from learnable detect queries. They are decoded into bounding boxes and classification confidence by the \textit{bbox} and \textit{cls} head, as illustrated in~\cref{fig:overview}.
+This approach further simplifies our method, as we can directly use the decoded output embedding as the target feature $f_t^n$, eliminating the need for complicated feature extraction techniques such as RoI, hierarchical methods, \etc.
+
+
+
+\vspace{2pt}
+\noindent \textbf{ID Dictionary.}
+As discussed in~\cref{sec:in-context-ID-prediction}, for the model's generalization on unseen trajectories, we require additional signifiers to represent the identity information of trajectories, which are used as in-context prompts.
+Since identity is discrete information, a na\"ive approach would be to use one-hot encoding. However, we believe this is not a good idea. Firstly, one-hot encoding is not conducive to neural network training. Secondly, this encoding scheme limits the number of ID labels to the vector dimensions that the model can handle, which is unfavorable for subsequent expansion and generalization.
+Therefore, we create an ID dictionary $\mathcal{I}$ that consists of $K+1$ learnable words to represent different identities, as follows:
+
+\begin{equation}
+    \mathcal{I} = \{ i^1, i^2, \cdots, i^K, i^{\textit{spec}} \},
+\label{eq:ID-dict}
+\end{equation}
+where each word $i^k$ is a learnable $C$-dimensional embedding. In detail, the first $K$ tokens $\{ i^1, i^2, \cdots, i^K \}$ are regular tokens that represent specific identities, while the last word $i^{\textit{spec}}$ is a \textit{special} token that stands for newborn objects.
+
+
+\vspace{2pt}
+\noindent \textbf{Tracklet Formation.}
+In MOTIP, we only use object-level features as tracking cues. 
+Therefore, for the $m$-th trajectory, we retain all target features from the past $T$ frames, denoted as $\mathcal{F}_{t-T:t-1} = \{ f_{t-T}^m, \cdots, f_{t-1}^m \}$, and randomly assign a unique ID label $k_m$. 
+Then, we fuse the corresponding ID words $i^{k_m}$ with the target features $f_t^m$, so that the tracklets carry both tracking cues and in-context identity prompts needed for ID prediction, as discussed in~\cref{sec:in-context-ID-prediction}.
+Here, we simply use concatenation to achieve this, as shown below:
+
+\begin{equation}
+    \tau_t^{m,k_m} = \textit{concat}(f_t^m, i^{k_m}).
+\label{eq:tracklet}
+\end{equation}
+Here, $f_t^m$ is the C-dimensional output embedding from DETR, and $i^{k_m}$ is a $C$-dimensional token obtained from the dictionary~\cref{eq:ID-dict}. Ultimately, this results in a $2C$-dimensional tracklet representation $\tau_t^{m,k_m}$.
+According to this, we denote all historical trajectories as $\mathcal{T}_{t-T:t-1} = \{ \cdots, \mathcal{T}_{t-T:t-1}^m, \cdots \}$, where $\mathcal{T}_{t-T:t-1}^m = \{ \tau_{t-T}^{m,k_m}, \cdots, \tau_{t-1}^{m,k_m} \}$.
+For the sake of consistency, we apply the same construction form from~\cref{eq:tracklet} to the targets in the current frame. However, since there is no trajectory identity yet, we use the special token $i^{\textit{spec}}$ instead of $i^{k_m}$, denoted as $\tau_t^{n} = \textit{concat}(f_t^n, i^{\textit{spec}})$.
+
+
+
+\vspace{2pt}
+\noindent \textbf{ID Decoder.}
+Due to the variable length and number of historical trajectories, we use a standard transformer decoder structure~\cite{Attention} as our ID Decoder to handle the variable-length inputs.
+This component uses all historical tracklets $\tau^{m,k_m}$ as \textit{Key} and \textit{Value} to decode all active detection tracklets $\tau_t^n$ in the current frame, as illustrated in~\cref{fig:overview}.
+We use a simple linear classification head to predict the ID label for the decoded output embeddings. 
+If a detection $\tau_t^{n}$ belongs to the $m$-th trajectory, the classification head should predict it as $k_m$, since $i^{k_m}$ corresponds to the in-context ID information for that trajectory. 
+This way, the entire object association process can be formulated as a classification task, allowing for direct supervision using cross-entropy loss. 
+
+
+
+\subsection{Training}
+\label{sec:training}
+
+% \vspace{2pt}
+\noindent \textbf{Loss Function.}
+As previously discussed, we transform the object association in MOT into an end-to-end learnable $K+1$ classification problem through in-context ID prediction. 
+Consequently, we can use the standard cross-entropy loss function as supervision, denoted as $\mathcal{L}_{\textit{id}}$.
+Since DETR~\cite{DETR, DeformableDETR} can also be trained end-to-end, the entire MOTIP model can utilize a unified loss function $\mathcal{L}$ for supervision:
+
+\begin{equation}
+    \mathcal{L} = \lambda_{\textit{cls}} \mathcal{L}_{\textit{cls}} + \lambda_{\textit{L1}} \mathcal{L}_{\textit{L1}} + \lambda_{\textit{giou}} \mathcal{L}_{\textit{giou}} + \lambda_{\textit{id}} \mathcal{L}_{\textit{id}},
+\label{eq:loss}
+\end{equation}
+where $\mathcal{L}_{\textit{cls}}$ is the focal loss~\cite{Focal-Loss}. $\mathcal{L}_{\textit{L1}}$ and $\mathcal{L}_{\textit{giou}}$ denote the L1 loss and the generalized IoU loss~\cite{G-IoU}, respectively. 
+$\lambda_{\textit{cls}}$, $\lambda_{\textit{L1}}$ and $\lambda_{\textit{giou}}$ are their corresponding weight coefficients, and $\lambda_{\textit{id}}$ is the weight coefficient of ID loss $\mathcal{L}_{\textit{id}}$.
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/trajectory-augmentation.pdf}
+    \caption{Illustration of trajectory augmentation: \textit{trajectory random occlusion} (left) and \textit{trajectory random switch} (right). Two different colors represent two distinct trajectories.}
+\label{fig:trajectory-augmentation}
+\end{figure}
+
+
+
+\vspace{2pt}
+\noindent \textbf{Trajectory Augmentation.}
+In multiple object tracking, we often face numerous challenges, such as target occlusion, blurriness, and high similarity between targets. 
+This can potentially lead to partial errors in ID assignment during online inference, which in turn can reduce the reliability of historical trajectories in subsequent processes. 
+However, such errors do not occur during training because we use ground truth for supervision and trajectory construction. 
+We argue that the oversimplification during training may prevent the model from acquiring sufficiently generalized and robust tracking capabilities. 
+To mitigate this issue, we propose two trajectory augmentation techniques to be used during the training phase. 
+Firstly, considering that occlusion is a challenging problem faced by MOT, we randomly drop tokens from each trajectory with a probability of $\lambda_{\text{occ}}$, as shown on the left of~\cref{fig:trajectory-augmentation}.
+Secondly, considering the potential ID assignment errors during inference, we randomly swap the ID tokens of two trajectories within the same frame with a probability of $\lambda_{\text{sw}}$ to simulate the model assigning incorrect IDs to similar targets, as shown on the right of~\cref{fig:trajectory-augmentation}.
+
+
+
+
+\subsection{Inference}
+\label{sec:inference}
+
+As discussed in~\cref{sec:in-context-ID-prediction} and~\cref{sec:motip-architecture}, during the inference stage, we can randomly assign an ID label $k_m$ to each trajectory $\mathcal{T}^m$ and use the corresponding ID embedding $i^{k_m}$, as long as the labels are unique across different trajectories. \Ie, for any two trajectories $\mathcal{T}^m$ and $\mathcal{T}^n$, $k_m \neq k_n$.
+In the implementation, we sequentially assign ID labels from $1$ to $K$ to represent the trajectories.
+For some longer video sequences, as trajectories expire and new ones appear, there may be more than $K$ trajectories.
+To address this, we recycle the ID labels of the concluded trajectories for reuse.
+
+In practice, for all output embeddings decoded by DETR, we first filter them using a detection confidence threshold $\lambda_\text{det}$. After that, all active detections are fed into the ID Decoder to predict the probability of each ID label. 
+Similar to traditional classification tasks~\cite{ImageNet, ResNet}, for each object, we select the ID with the highest probability ($> \lambda_\text{id}$) as the final result.
+Subsequently, if an object is not assigned a valid ID and its detection confidence is greater than $\lambda_\text{new}$, it will be marked as a newborn target and assigned a new identity.
+This makes our inference process very simple and straightforward. 
+Notably, due to the restriction against duplicate ID predictions in the evaluation process of MOT tasks, when two targets in the same frame are predicted to the same ID label, only the one with the highest confidence score is retained.
+The pseudocode and additional details are provided in \cref{sec:supp-inference}.
+
+From past experience, more complex or advanced ID assignment strategies, such as Hungarian algorithm or multi-stage matching~\cite{ByteTrack}, might offer some improvements. 
+However, to validate the robustness and generalization of the model itself, we do not focus on these approaches.

@@ -1,0 +1,16 @@
+\section{Limitations and Discussions}
+\label{sec:limitations-and-discusssions}
+
+Although we achieved new state-of-the-art results across numerous datasets, our method still has considerable room for improvement, and several noteworthy limitations remain. 
+As discussed in~\cref{sec:motip-architecture}, our approach is simple and intuitive, adhering to the philosophy \textit{less is more}. 
+Therefore, our primary objective is to verify the feasibility of treating MOT as an in-context ID prediction process, rather than delving into highly customized model designs. 
+This leaves ample room for future research to explore enhancements and customizations, such as tailored ID Decoder layers, additional tracking cues (\eg motion, depth, \etc), and more sophisticated trajectory modeling techniques. 
+Another limitation is that the capacity $K$ of the ID dictionary may not be enough in crowded scenarios. We have shown that in most cases, the token utilization rate is below $40\%$. If necessary, $K$ can be adjusted upwards for extreme scenarios. Just like DETRs set the number of detect queries to $300$ by default, our setting is also for general scenarios. 
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have introduced treating multiple object tracking as an in-context ID prediction task, which simplifies both the training and tracking processes. 
+Based on this, we proposed MOTIP, a simple yet effective baseline design. Surprisingly, our method surpassed the state-of-the-art on all benchmarks.
+This demonstrates the tremendous potential of our pipeline and method, suggesting it can serve as a viable inspiration for future research.

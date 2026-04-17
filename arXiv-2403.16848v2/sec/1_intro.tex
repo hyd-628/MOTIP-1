@@ -1,0 +1,48 @@
+\section{Introduction}
+\label{sec:intro}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figs/in-context-prediction.pdf}
+    \caption{Diagram of the in-context ID prediction process. Different colored bounding boxes represent targets corresponding to different trajectories. We provide two valid ID prediction results, shown in the two lines below. This indicates that each trajectory only needs to predict the corresponding label based on the historical ID information, rather than being assigned a fixed label.}
+\label{fig:in-context-prediction}
+\end{figure}
+
+
+The objective of multiple object tracking (MOT) is to accurately locate all objects of interest within a video stream while consistently maintaining their respective identities throughout the sequence. 
+As an essential problem in computer vision, it is crucial for many downstream tasks, such as action recognition~\cite{Unified-MOT-Action} and trajectory prediction~\cite{Joint-MOT-Trajectory-Prediction}.
+In practical applications, it has also played a substantial role in various fields, including autonomous driving~\cite{BDD100K}, sports event analysis~\cite{SportsMOT, TeamTrack, SportsHHI}, animal behavior research~\cite{NetTrack}, and so on.
+Consequently, the challenges and advancements in multiple object tracking (MOT) have long garnered attention from the community. 
+
+In the early stages of research within multi-object tracking area, the application scenarios and benchmarks were largely concentrated on pedestrian tracking~\cite{MOT15, MOT16}. In this scenario, the characteristics of pedestrians are primarily linear motion and distinguishable appearance. Therefore, at that time, the methods~\cite{SORT, ByteTrack} predominantly relied on the Kalman filter~\cite{KF} to model trajectories and predict their locations in the current frame, subsequently employing manually-designed algorithms for target matching.
+Subsequent research~\cite{Deep-SORT, FairMOT, JDE} introduced additional re-identification modules to compute the similarity between trajectories and current objects, aiding in resolving long-term occlusions that are challenging for linear motion estimations. 
+Despite achieving notable success in pedestrian tracking, these methods have struggled to keep up with the emergence of increasingly complex tracking scenarios~\cite{DanceTrack, SportsMOT, NetTrack}. 
+In these scenarios, irregular movements and similar appearances deviate from heuristic priors, reducing the effectiveness of fixed matching rules then weakening tracking performance.
+Although some of the latest heuristic algorithms~\cite{Hybrid-SORT, DeconfuseTrack, Deep-OC-SORT} can gradually adapt to these cases, the compromise is that each improvement requires substantial human analysis as well as meticulous tuning of rules and hyperparameters.
+
+In recent years, some scholars have proposed end-to-end trainable MOT methods~\cite{MeMOT, CenterTrack, TransCenter, MOTR, TrackFormer} that directly learn tracking capabilities from the given training data to pursue the optimal solution. 
+Among these, the methods~\cite{TransTrack, TrackFormer, MOTR, MeMOTR, SambaMOTR} based on extending DETR~\cite{DETR, DeformableDETR, DAB-DETR} to MOT have garnered significant attention and research. They propagate track queries across video frames to represent different trajectories. 
+Despite achieving impressive results on multiple benchmarks, particularly on some highly challenging ones, these methods still leave some concerning issues. 
+The most notable is that simultaneously using different types of queries for detection and tracking can cause conflicts within the unified decoding process~\cite{CO-MOT, MOTRv3}, thus impairing either detection or tracking performance. 
+Some studies~\cite{MOTRv2} have found that using an additional independent detector~\cite{YOLOX} to decouple multi-object tracking can effectively mitigate this issue. Other studies~\cite{CO-MOT, MOTRv3} have also shown that handling detection and tracking within the same module can lead to conflicts in the allocation of supervision signals.
+Reflecting on the above, a natural question arises: 
+\textit{Can we maintain the decoupling nature of the multi-object tracking problem while discarding heuristic algorithms in favor of an end-to-end pipeline to fully unleash the model's potential?}
+
+Since there are already many mature end-to-end frameworks for object detection~\cite{DETR, YOLOX, DeformableDETR}, we primarily focus on the formulation of object association. 
+Intuitively, it resembles a classification problem, as different trajectories are annotated with distinct labels. 
+However, considering the generalization to unseen trajectories during inference, \ie, new ID labels, classification prediction cannot be directly applied to object association. 
+This is why, despite some ReID-based methods~\cite{FairMOT} using label classification for supervision, cosine similarity is employed during inference to calculate the affinity matrix, thereby determining the association results.
+We reflect on this generalization dilemma, which arises because the labels of trajectories differ from traditional classification tasks~\cite{ImageNet}. Although a unique number annotates each trajectory as its ID, this does not imply that it can only be represented as this label. On the contrary, it is considered acceptable as long as a trajectory is predicted with the same ID label at all time steps.
+Therefore, we consider treating the object association problem as an in-context ID prediction problem, as illustrated in~\cref{fig:in-context-prediction}.
+Specifically, for a target in the current frame, we only need to predict its ID label based on the ID information carried by the corresponding historical trajectory, rather than predicting a globally fixed label as in traditional classification tasks.  
+This ensures the generalization ability while facing unseen identities during inference.
+In this way, the target association is formulated into a novel framework, maintaining consistency and end-to-end in both training and inference.
+
+Based on the perspective above, we propose our method, \textbf{MOTIP}, by treating \textbf{M}ultiple \textbf{O}bject \textbf{T}racking as an \textbf{I}D \textbf{P}rediction problem.
+Specifically, we opted for Deformable DETR~\cite{DeformableDETR} as our detector because it can directly provide object-level embeddings while detecting targets, without the need to consider various feature extraction techniques such as RoI, hierarchical structures, or feature pooling.
+To represent the identity information for each trajectory, we store a set of learnable ID embeddings, which are attached to specific trajectory tokens as needed. 
+As for the crucial ID prediction module, we simply use a standard transformer decoder~\cite{Attention}, composed of multiple layers of alternating self-attention and cross-attention.
+Despite our minimalist and straightforward design, without employing tailored and sophisticated network structures, it demonstrates impressive state-of-the-art tracking performance across multiple benchmarks.
+Therefore, we believe that framing multi-object tracking as an ID prediction problem still holds significant untapped potential, which can be further explored in future research.
+

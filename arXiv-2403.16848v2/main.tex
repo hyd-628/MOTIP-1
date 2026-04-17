@@ -1,0 +1,66 @@
+% CVPR 2025 Paper Template; see https://github.com/cvpr-org/author-kit
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE  - PLEASE UPDATE FOR FINAL VERSION
+% \usepackage{cvpr}              % To produce the CAMERA-READY version
+% \usepackage[review]{cvpr}      % To produce the REVIEW version
+\usepackage[pagenumbers]{cvpr} % To force page numbers, e.g. for an arXiv version
+
+% Import additional packages in the preamble file, before hyperref
+\input{preamble}
+
+% It is strongly recommended to use hyperref, especially for the review version.
+% hyperref with option pagebackref eases the reviewers' job.
+% Please disable hyperref *only* if you encounter grave issues, 
+% e.g. with the file validation for the camera-ready version.
+%
+% If you comment hyperref and then uncomment it, you should delete *.aux before re-running LaTeX.
+% (Or just hit 'q' on the first LaTeX run, let it finish, and you should be clear).
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+%%%%%%%%% PAPER ID  - PLEASE UPDATE
+\def\paperID{2910} % *** Enter the Paper ID here
+\def\confName{CVPR}
+\def\confYear{2025}
+
+%%%%%%%%% TITLE - PLEASE UPDATE
+\title{Multiple Object Tracking as ID Prediction}
+
+%%%%%%%%% AUTHORS - PLEASE UPDATE
+\author{Ruopeng Gao\textsuperscript{1} \qquad Ji Qi\textsuperscript{2} \qquad Limin Wang\textsuperscript{1,3, {\footnotesize \Letter}} \\
+    $^1$State Key Laboratory for Novel Software Technology, Nanjing University \\ $^2$China Mobile (Suzhou) Software Technology Co., Ltd. \qquad $^3$Shanghai AI Lab \\
+    {\tt\small ruopenggao@gmail.com, lmwang@nju.edu.cn}
+}
+
+\begin{document}
+\maketitle
+\input{sec/0_abstract}  
+
+\blfootnote{\Letter~: Corresponding author.}
+
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/4_exp}
+\input{sec/5_end}
+
+\section*{Acknowledgements}
+
+This work is supported by the National Key R$\&$D Program of China (No. 2022ZD0160900), Jiangsu Frontier Technology R$\&$D Program (No. BF2024076), the Collaborative Innovation Center of Novel Software Technology and Industrialization, and Nanjing University-China Mobile Communications Group Co., Ltd. Joint Institute.
+Besides, Ruopeng Gao would like to thank Yunzhe Lv for the kind discussion and Muyan Yang for the social support.
+
+
+\input{sec/X_suppl.tex}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+% WARNING: do not forget to delete the supplementary pages from your submission 
+% \input{sec/X_suppl}
+
+\end{document}
